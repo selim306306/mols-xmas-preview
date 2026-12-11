@@ -854,12 +854,10 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     if (p && p.then) p.catch(function(){});
     fade(a, VOL * TRACKS[cur].gain, 900);
     if (old !== a && !old.paused) fade(old, 0, XFADE * 1000);
-    playingNow = true;
-    paint(true);
   }
 
   players.forEach(function(a){
-    a.addEventListener('playing', function(){ errCount = 0; });
+    a.addEventListener('playing', function(){ errCount = 0; playingNow = true; paint(true); });
     a.addEventListener('timeupdate', function(){
       if (a !== players[active] || a.paused || !a.duration) return;
       if (a.duration - a.currentTime <= XFADE && !a._sw){ a._sw = true; startTrack(cur + 1); }
@@ -881,8 +879,6 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
       var p = a.play();
       if (p && p.then) p.catch(function(){});
       fade(a, VOL * TRACKS[cur].gain, 600);
-      playingNow = true;
-      paint(true);
     } else {
       startTrack(cur);
     }
