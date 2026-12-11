@@ -358,6 +358,12 @@ html.calm .bulb{opacity:.8}
 .spark{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(243,215,127,.9) 35%,rgba(243,215,127,0) 72%);animation:sparkle 3.2s ease-in-out infinite}
 @keyframes sparkle{0%,100%{opacity:0;transform:scale(.35)}50%{opacity:.95;transform:scale(1)}}
 html.calm .spark,html.calm .sleigh2,html.calm .garland2{display:none}
+/* مساحة فاضية فوق الاسم والشعار تدي الزينة مكان من غير ما تلمسهم */
+.site-header{padding-top:78px}
+@media (max-width:899px){.site-header{padding-top:92px}}
+.bauble i{height:22px !important}
+.xmas .sleigh{width:118px !important;top:32px !important}
+.xmas .sleigh2{top:32px !important}
 @media (max-width:899px){.xmas .sleigh{display:none}}
 .stage-sleigh{position:absolute;top:8px;inset-inline-start:0;width:116px;opacity:0;animation:sleigh-run2 24s linear infinite}
 .stage-sleigh svg{display:block;width:100%;height:auto;animation:sleigh-bob 2.8s ease-in-out infinite}
@@ -675,8 +681,8 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     var W = document.documentElement.clientWidth || window.innerWidth;
     var n = Math.max(7, Math.min(26, Math.round(W / 74)));
     var small = W < 720;
-    var amp = small ? 14 : Math.min(52, W * 0.055);
-    var baseY = small ? 10 : 20;
+    var amp = small ? 20 : 22;
+    var baseY = small ? 40 : 34;
     var pts = [], i;
     for (i = 0; i <= n; i++){
       var x = (i / n) * W;
@@ -1004,6 +1010,12 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     }
   }
 
+  /* ---------- الثلج في الأطراف بس ---------- */
+  var allFlakes = document.querySelectorAll('.flake');
+  for (var q = 0; q < allFlakes.length; q++){
+    allFlakes[q].style.left = (Math.random() < 0.5 ? (Math.random() * 8).toFixed(2) : (92 + Math.random() * 8).toFixed(2)) + '%';
+  }
+
   /* ---------- بريق على الأطراف ---------- */
   if (!calm){
     var sp = document.createElement('div');
@@ -1021,8 +1033,8 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 
     /* ---------- حبل أنوار تاني بألوان ---------- */
     var n = Math.max(6, Math.min(30, Math.round(W / 92)));
-    var amp = W < 720 ? 18 : Math.min(74, W * 0.072);
-    var baseY = W < 720 ? 34 : 48;
+    var amp = 14;
+    var baseY = W < 720 ? 68 : 58;
     var pts = [], i2;
     for (i2 = 0; i2 <= n; i2++){
       var x = (i2 / n) * W;
@@ -1060,8 +1072,8 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
   var box = document.getElementById('baubles');
   if (box){
     var list = W < 720
-      ? [{p:38,t:26,s:22},{p:72,t:24,s:20}]
-      : [{p:6,t:52,s:23},{p:21,t:70,s:25},{p:40,t:46,s:21},{p:58,t:74,s:25},{p:75,t:50,s:22},{p:92,t:72,s:24}];
+      ? [{p:38,t:14,s:19},{p:72,t:12,s:18}]
+      : [{p:6,t:14,s:20},{p:21,t:20,s:22},{p:40,t:12,s:18},{p:58,t:22,s:22},{p:75,t:14,s:19},{p:92,t:20,s:21}];
     list.forEach(function(o, idx){
       var el = document.createElement('div');
       el.className = 'bauble' + (idx % 2 ? ' red' : '');
