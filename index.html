@@ -603,9 +603,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
       <div class="credit">إعداد وتطوير محمد حامد</div>
       <div class="meta">
         صفحة معاينة لتصميم زينة الكريسماس، مش الموقع الرسمي.<br>
-        الموسيقى: <b>Jingle Bells (Calm)</b> — Kevin MacLeod (incompetech.com) · لو الملف مش متاح بيشتغل لحن Jingle Bells تلقائيًا ·
-        <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons BY 3.0</a> ·
-        <a href="https://commons.wikimedia.org/wiki/File:Jingle_Bells_(Calm)_(ISRC_USUAN1100188).mp3" target="_blank" rel="noopener">المصدر</a>
+        الموسيقى — مقاطع من Pixabay بترخيص يسمح بالاستخدام المجاني
       </div>
     </div>
   </footer>
@@ -614,9 +612,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 <button class="music" id="musicBtn" type="button" aria-pressed="false">
   <span class="ic">♪</span><span id="musicTxt">الموسيقى مطفية</span>
 </button>
-<audio id="bgm" loop preload="none">
-  <source src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Jingle_Bells_%28Calm%29_%28ISRC_USUAN1100188%29.mp3" type="audio/mpeg">
-</audio>
+<!-- الموسيقى: قائمة تشغيل من مجلد music/ (1.mp3 و2.mp3 و3.mp3) -->
 
 <script>
 (function(){
@@ -726,13 +722,27 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
   tick();
   setInterval(tick, 1000);
 
-  /* ---------- الموسيقى ---------- */
-  var audio = document.getElementById('bgm');
+  /* ---------- الموسيقى: قائمة تشغيل بتتبدل لوحدها ---------- */
+  /* المقاطع من CDN بتاع Pixabay. gain موحّد لمستوى الصوت بين التلاتة (اتقاس بـEBU R128) */
+  var TRACKS = [
+    { src: 'https://cdn.pixabay.com/download/audio/2026/10/23/audio_1ecd15d759.mp3?filename=atlasaudio-christmas-orchestral-625691.mp3', gain: 0.89 },
+    { src: 'https://cdn.pixabay.com/download/audio/2024/10/14/audio_08fb2cd2f1.mp3?filename=clavier-music-warm-and-soft-christmas-piano-instrumental-250832.mp3', gain: 1.26 },
+    { src: 'https://cdn.pixabay.com/download/audio/2026/10/16/audio_5d13d0115f.mp3?filename=atlasaudio-upbeat-christmas-621615.mp3', gain: 0.86 }
+    /* عايز مقطع رابع؟ ضيف عنصر جديد بنفس الشكل: { src: 'الرابط', gain: 1 } */
+  ];
+  var VOL = 0.35, XFADE = 1.6;
   var btn = document.getElementById('musicBtn');
   var btnTxt = document.getElementById('musicTxt');
   var gate = document.getElementById('gate');
   var mode = (new URLSearchParams(location.search).get('mode') === 'touch') ? 'touch' : 'enter';
   var started = false, usingSynth = false;
+
+  var players = [new Audio(), new Audio()];
+  var cur = 0, active = 0, playingNow = false, errCount = 0;
+  players.forEach(function(a){ a.preload = 'auto'; a.volume = 0; });
+
+  function prefOn(){ try { return localStorage.getItem('xmasMusicOn') !== '0'; } catch(e){ return true; } }
+  function savePref(on){ try { localStorage.setItem('xmasMusicOn', on ? '1' : '0'); } catch(e) {} }
 
   function paint(on){
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -814,29 +824,77 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     usingSynth = false;
   }
 
-  function playing(){ return usingSynth ? !!synthTimer : !audio.paused; }
+  function playing(){ return usingSynth ? !!synthTimer : playingNow; }
+
+  /* fade ناعم بين المقاطع (crossfade) */
+  function fade(a, to, ms){
+    if (a._ft){ clearInterval(a._ft); a._ft = null; }
+    var v0 = a.volume, steps = Math.max(1, Math.round(ms / 50)), k = 0;
+    a._ft = setInterval(function(){
+      k++;
+      a.volume = Math.max(0, Math.min(1, v0 + (to - v0) * (k / steps)));
+      if (k >= steps){
+        clearInterval(a._ft); a._ft = null;
+        if (to === 0){ try { a.pause(); } catch(e){} }
+      }
+    }, 50);
+  }
+
+  function startTrack(i){
+    if (usingSynth) return;
+    cur = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    var old = players[active];
+    active = 1 - active;
+    var a = players[active];
+    a._sw = false;
+    a.src = TRACKS[cur].src;
+    a.currentTime = 0;
+    a.volume = 0;
+    var p = a.play();
+    if (p && p.then) p.catch(function(){});
+    fade(a, VOL * TRACKS[cur].gain, 900);
+    if (old !== a && !old.paused) fade(old, 0, XFADE * 1000);
+    playingNow = true;
+    paint(true);
+  }
+
+  players.forEach(function(a){
+    a.addEventListener('playing', function(){ errCount = 0; });
+    a.addEventListener('timeupdate', function(){
+      if (a !== players[active] || a.paused || !a.duration) return;
+      if (a.duration - a.currentTime <= XFADE && !a._sw){ a._sw = true; startTrack(cur + 1); }
+    });
+    a.addEventListener('ended', function(){ if (a === players[active]) startTrack(cur + 1); });
+    a.addEventListener('error', function(){
+      if (usingSynth || a !== players[active]) return;
+      errCount++;
+      if (errCount >= TRACKS.length){ if (synthStart()) paint(true); return; }
+      startTrack(cur + 1);
+    });
+  });
 
   function play(){
-    if (!audio.canPlayType('audio/mpeg')) { if (synthStart()) paint(true); return; }
-    audio.volume = 0.35;
-    var p = audio.play();
-    if (p && p.then){
-      p.then(function(){ paint(true); })
-       .catch(function(){ if (synthStart()) { paint(true); } else { paint(false); } });
+    if (usingSynth){ if (synthStart()) paint(true); return; }
+    savePref(true);
+    var a = players[active];
+    if (a && a.src && a.currentTime > 0.2 && (!a.duration || a.currentTime < a.duration - 0.5)){
+      var p = a.play();
+      if (p && p.then) p.catch(function(){});
+      fade(a, VOL * TRACKS[cur].gain, 600);
+      playingNow = true;
+      paint(true);
     } else {
-      if (synthStart()) { paint(true); } else { paint(false); }
+      startTrack(cur);
     }
   }
 
   function pause(){
-    try { audio.pause(); } catch (e) {}
+    players.forEach(function(a){ fade(a, 0, 500); });
     synthStop();
+    playingNow = false;
     paint(false);
+    savePref(false);
   }
-
-  audio.addEventListener('error', function(){
-    if (audio.paused && !usingSynth) { if (synthStart()) paint(true); }
-  });
 
   btn.addEventListener('click', function(){
     started = true;
@@ -867,7 +925,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     document.getElementById('gateEnter').addEventListener('click', function(){
       gate.classList.remove('show');
       started = true;
-      play();
+      if (prefOn()) play(); else paint(false);
     });
     document.getElementById('gateQuiet').addEventListener('click', function(){
       gate.classList.remove('show');
@@ -878,7 +936,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     var firstTouch = function(){
       if (started) return;
       started = true;
-      play();
+      if (prefOn()) play();
       off();
     };
     function off(){
@@ -889,10 +947,10 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     ['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){
       window.addEventListener(ev, firstTouch, {capture:true, passive:true});
     });
-    play();
+    if (prefOn()) play();
   }
 
-  window.addEventListener('pagehide', function(){ audio.pause(); });
+  window.addEventListener('pagehide', function(){ players.forEach(function(a){ try { a.pause(); } catch(e){} }); });
 })();
 </script>
 
