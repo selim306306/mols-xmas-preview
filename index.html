@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>معاينة زينة الكريسماس | مكتبة مدرسة مكة المكرمة الرسمية لغات</title>
+<meta name="description" content="صفحة معاينة لتصميم زينة الكريسماس على موقع مكتبة مدرسة مكة المكرمة الرسمية لغات. معاينة فقط، ليست الموقع الرسمي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#06173F; --navy-900:#091F52; --navy:#0E2F70; --royal:#1B4AA0;
+  --gold:#D9A52C; --gold-soft:#F3D77F; --gold-text:#8A6208;
+  --ink:#0B2559; --ink-2:#526077; --mist:#E8EDF7;
+  --card-line:rgba(14,47,112,.14);
+  --pvbar:46px;
+  --bulb-warm:#FFF5D6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color:var(--ink); overflow-x:hidden;
+  background:
+    radial-gradient(900px 520px at 100% 0%,rgba(217,165,44,.13),transparent 60%),
+    radial-gradient(800px 520px at 0% 100%,rgba(217,165,44,.10),transparent 62%),
+    linear-gradient(175deg,#FFFDF7 0%,#FAF5E8 45%,#F4EDDC 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+  -webkit-text-size-adjust:100%;
+}
+
+/* ============ شريط المعاينة (للمعاينة فقط، مش جزء من الموقع) ============ */
+.pvbar{
+  position:relative; z-index:300;
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px;
+  padding:7px 12px; min-height:46px;
+  background:linear-gradient(180deg,#0B2559,#06173F);
+  border-bottom:2px solid var(--gold);
+  color:#fff; font-size:13px; font-weight:700;
+}
+.pvbar .tag{
+  display:inline-flex; align-items:center; gap:6px;
+  background:rgba(243,215,127,.16); color:var(--gold-soft);
+  border:1px solid rgba(243,215,127,.45); border-radius:999px;
+  padding:3px 10px; font-size:12px; white-space:nowrap;
+}
+.pvbar .modes{display:flex; gap:6px; margin-inline-start:auto; flex-wrap:wrap}
+.pvbar button{
+  font-family:inherit; font-size:12.5px; font-weight:800; cursor:pointer;
+  min-height:32px; padding:4px 12px; border-radius:999px;
+  border:1px solid rgba(243,215,127,.5);
+  background:rgba(255,255,255,.08); color:#fff;
+}
+.pvbar button.on{background:linear-gradient(180deg,var(--gold-soft),var(--gold)); color:var(--navy-900); border-color:transparent}
+.pvbar button:focus-visible{outline:3px solid var(--gold-soft); outline-offset:2px}
+
+/* ============ طبقة الزينة ============ */
+.xmas{
+  position:fixed; inset:var(--pvbar) 0 0 0;
+  overflow:hidden; pointer-events:none; z-index:120;
+}
+.xmas.back{z-index:45}
+.xmas .garland{position:absolute; inset-inline-start:0; top:0; display:block}
+.bulb{
+  position:absolute; width:9px; height:9px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--bulb-warm) 55%,#E8C46A 100%);
+  box-shadow:0 0 10px 3px rgba(243,215,127,.55), 0 0 22px 9px rgba(217,165,44,.22);
+  animation:twinkle 3.4s ease-in-out infinite;
+  will-change:opacity;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.42; box-shadow:0 0 6px 2px rgba(243,215,127,.35), 0 0 14px 5px rgba(217,165,44,.14)}
+  50%{opacity:1; box-shadow:0 0 12px 4px rgba(243,215,127,.7), 0 0 26px 11px rgba(217,165,44,.3)}
+}
+
+/* كرات متدلية */
+.bauble{position:absolute; top:0; display:flex; flex-direction:column; align-items:center; transform-origin:top center; animation:bob 6.2s ease-in-out infinite alternate}
+.bauble i{display:block; width:1px; height:var(--thread,52px); background:linear-gradient(180deg,rgba(217,165,44,.85),rgba(217,165,44,.35))}
+.bauble b{
+  display:block; width:var(--sz,22px); height:var(--sz,22px); border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,#FFF7DF 0%,var(--gold-soft) 26%,var(--gold) 62%,#8A6208 100%);
+  box-shadow:0 6px 12px -6px rgba(6,23,63,.55), inset 0 -2px 4px rgba(138,98,8,.5);
+  position:relative;
+}
+.bauble.red b{background:radial-gradient(circle at 32% 26%,#FFD9D9 0%,#C0392B 30%,#8B2635 70%,#5C1520 100%)}
+.bauble b::after{
+  content:""; position:absolute; top:2px; inset-inline-start:4px;
+  width:30%; height:22%; border-radius:50%;
+  background:rgba(255,255,255,.75); filter:blur(1px);
+}
+@keyframes bob{
+  from{transform:translateY(0) rotate(-2.2deg)}
+  to{transform:translateY(7px) rotate(2.2deg)}
+}
+
+/* ثلج */
+.flake{position:absolute; top:-12px; border-radius:50%; background:#fff; opacity:.75; animation:snowfall linear infinite; will-change:transform}
+@keyframes snowfall{
+  0%{transform:translate3d(0,-10px,0); opacity:0}
+  8%{opacity:.8}
+  92%{opacity:.65}
+  100%{transform:translate3d(var(--dx,14px),104vh,0); opacity:0}
+}
+
+/* لمعة الحواف */
+.edge{position:absolute; inset-inline:0; height:110px; pointer-events:none; animation:shimmer 9s ease-in-out infinite}
+.edge.top{top:0; background:linear-gradient(180deg,rgba(217,165,44,.20),transparent)}
+.edge.bottom{bottom:0; background:linear-gradient(0deg,rgba(27,74,160,.16),transparent); animation-delay:-4.5s}
+@keyframes shimmer{0%,100%{opacity:.45}50%{opacity:.95}}
+
+/* شجرة الكريسماس على الجنب */
+.tree{position:absolute; bottom:6px; inset-inline-start:4px; width:150px; height:auto; opacity:.92; filter:drop-shadow(0 10px 18px rgba(6,23,63,.28))}
+.tree .star{animation:starglow 4.6s ease-in-out infinite}
+@keyframes starglow{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* ============ شاشة الدخول ============ */
+.gate{
+  position:fixed; inset:0; z-index:400;
+  display:none; place-items:center; text-align:center;
+  background:
+    radial-gradient(600px 380px at 50% 10%,rgba(217,165,44,.18),transparent 65%),
+    linear-gradient(165deg,rgba(11,37,89,.96),rgba(6,23,63,.98));
+  backdrop-filter:blur(3px);
+  padding:22px;
+}
+.gate.show{display:grid}
+.gate-card{max-width:420px; width:100%}
+.gate h2{color:#fff; font-size:clamp(22px,6vw,28px); margin:0 0 6px; font-weight:900; line-height:1.4}
+.gate p{color:rgba(255,255,255,.82); font-size:15px; margin:0 0 22px; line-height:1.7}
+.gate .enter{
+  font-family:inherit; font-size:19px; font-weight:900; cursor:pointer;
+  width:100%; min-height:56px; border:0; border-radius:999px;
+  color:var(--navy-900); background:linear-gradient(180deg,#FFF0B8,var(--gold-soft) 40%,var(--gold));
+  box-shadow:0 14px 26px -12px rgba(217,165,44,.9), inset 0 1px 0 #fff, inset 0 -3px 6px rgba(138,98,8,.4);
+}
+.gate .enter:active{transform:scale(.99)}
+.gate .quiet{
+  display:inline-block; margin-top:16px; min-height:44px; line-height:44px;
+  color:rgba(255,255,255,.8); font-size:14px; font-weight:700; text-decoration:underline;
+  background:none; border:0; cursor:pointer; font-family:inherit;
+}
+.gate .hint{margin-top:10px; color:rgba(243,215,127,.85); font-size:12.5px; font-weight:600}
+
+/* ============ الموقع (محاكاة مبسطة) ============ */
+.site{position:relative; z-index:50}
+.wrap{max-width:1100px; margin:0 auto; padding:0 12px}
+
+.topbar{
+  background:linear-gradient(180deg,var(--navy),var(--navy-900));
+  color:var(--gold-soft); font-size:13px; font-weight:700; text-align:center;
+  padding:6px 10px; letter-spacing:.2px;
+}
+.site-header{background:linear-gradient(180deg,var(--navy),var(--navy-900)); border-bottom:2px solid var(--gold); padding:14px 0 16px}
+.hh-top{display:flex; align-items:center; gap:12px; flex-wrap:nowrap}
+.logo{
+  flex:none; width:52px; height:52px; border-radius:14px; background:#fff;
+  border:1px solid rgba(243,215,127,.7); display:grid; place-items:center;
+  box-shadow:0 8px 16px -8px rgba(0,0,0,.6); color:var(--navy-900); font-weight:900; font-size:13px; line-height:1.1; text-align:center;
+}
+.hh-title{flex:1 1 auto; min-width:0}
+.hh-title h1{
+  display:inline-block; max-width:100%; margin:0;
+  background:#fff; color:var(--navy-900); border-radius:13px;
+  padding:5px 13px; font-size:19px; font-weight:800; line-height:1.35;
+  box-shadow:0 6px 16px -6px rgba(0,0,0,.45); overflow-wrap:anywhere;
+}
+.nav-toggle{flex:none; min-width:46px; min-height:46px; border-radius:14px; color:#fff; background:rgba(255,255,255,.12); border:1px solid rgba(243,215,127,.45); font-size:20px; cursor:pointer; font-family:inherit}
+.main-nav{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
+.main-nav a{
+  color:#fff; text-decoration:none; font-weight:700; font-size:14.5px;
+  min-height:42px; display:flex; align-items:center; padding:6px 14px; border-radius:999px;
+  border:1px solid rgba(243,215,127,.32); background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
+}
+.main-nav a.on{background:linear-gradient(180deg,var(--gold-soft),var(--gold)); color:var(--navy-900); border-color:transparent}
+
+.hero{
+  margin:20px 0 0; border-radius:26px; padding:32px 30px 28px; position:relative; overflow:hidden;
+  background:
+    radial-gradient(560px 340px at 88% -5%,rgba(217,165,44,.30),transparent 62%),
+    radial-gradient(760px 460px at 6% 115%,rgba(27,74,160,.8),transparent 60%),
+    linear-gradient(155deg,#0E2F70 0%,#091F52 55%,#06173F 100%);
+  box-shadow:0 26px 44px -20px rgba(6,23,63,.6), inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(217,165,44,.38);
+  color:#fff;
+}
+.hero .l1{color:var(--gold-soft); font-weight:700; font-size:17px; margin:0 0 4px}
+.hero h2{font-size:clamp(26px,6vw,40px); font-weight:900; line-height:1.3; margin:0 0 8px}
+.hero p{font-size:16px; color:rgba(255,255,255,.88); margin:0 0 18px; line-height:1.7}
+.search{display:flex; gap:8px; max-width:520px}
+.search input{
+  flex:1; min-width:0; height:52px; border:0; border-radius:999px; padding:0 18px;
+  font-family:inherit; font-size:15px; color:var(--ink);
+  box-shadow:inset 0 0 0 1px rgba(217,165,44,.5);
+}
+.search button{
+  flex:none; width:52px; height:52px; border:0; border-radius:50%; cursor:pointer;
+  background:linear-gradient(180deg,var(--royal),var(--navy-900)); color:#fff; font-size:19px;
+}
+
+/* عداد تنازلي */
+.count{
+  margin-top:20px; display:inline-flex; align-items:center; gap:14px; flex-wrap:wrap;
+  background:rgba(255,255,255,.10); border:1.5px solid rgba(243,215,127,.6);
+  border-radius:20px; padding:12px 18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+}
+.count .lbl{font-size:14px; font-weight:800; color:var(--gold-soft)}
+.count .num{font-size:34px; font-weight:900; color:#fff; line-height:1; font-variant-numeric:tabular-nums}
+.count .unit{font-size:14px; font-weight:800; color:#fff; opacity:.9}
+.count .small{font-size:13px; font-weight:700; color:rgba(255,255,255,.8); font-variant-numeric:tabular-nums}
+
+/* كروت */
+.tiles{display:grid; grid-template-columns:1fr; gap:14px; margin:26px 0 0}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{
+  display:flex; align-items:center; gap:14px; padding:16px 18px; min-height:84px;
+  border-radius:18px; background:linear-gradient(180deg,#FFFFFF,#F4F7FD);
+  border:1px solid var(--card-line);
+  box-shadow:0 12px 20px -12px rgba(14,47,112,.35), inset 0 1px 0 #fff;
+  position:relative;
+}
+.tile::before{content:""; position:absolute; inset-inline:16px; top:0; height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.tile .ico{
+  flex:none; width:52px; height:52px; border-radius:50%; display:grid; place-items:center;
+  background:linear-gradient(170deg,#1B4AA0,#091F52); color:var(--gold-soft);
+  border:2px solid var(--gold-soft); box-shadow:0 5px 12px rgba(9,31,82,.28);
+}
+.tile .ico.gold{background:linear-gradient(170deg,var(--gold-soft),#B8861B); color:var(--navy-900)}
+.tile strong{display:block; font-size:17px; color:var(--navy-900); font-weight:800}
+.tile small{display:block; font-size:13.5px; color:var(--ink-2); font-weight:600; margin-top:2px}
+
+.panel{margin:26px 0 0; background:linear-gradient(180deg,#fff,#F4F7FD); border:1px solid var(--card-line); border-radius:18px; overflow:hidden; box-shadow:0 12px 20px -12px rgba(14,47,112,.3)}
+.panel-h{background:linear-gradient(180deg,var(--navy),var(--navy-900)); border-bottom:2px solid var(--gold); color:#fff; padding:12px 18px; font-weight:800; font-size:16px; display:flex; justify-content:space-between; align-items:center; gap:10px}
+.panel-h span{color:var(--gold-soft); font-size:13px; font-weight:700}
+.rows{padding:6px 0}
+.row{display:flex; align-items:center; gap:12px; padding:12px 18px; border-bottom:1px solid rgba(14,47,112,.08)}
+.row:last-child{border-bottom:0}
+.row .dot{flex:none; width:10px; height:44px; border-radius:6px; background:var(--navy)}
+.row .t{flex:1; min-width:0}
+.row .t b{display:block; font-size:15px; color:var(--navy-900); font-weight:800}
+.row .t small{display:block; font-size:13px; color:var(--ink-2); font-weight:600}
+.row .st{flex:none; font-size:12px; font-weight:800; color:#0B2A66; background:var(--mist); border:1px solid rgba(14,47,112,.14); border-radius:999px; padding:4px 10px}
+
+.about{margin:26px 0 0; padding:22px; border-radius:18px; background:rgba(255,255,255,.72); border:1px solid var(--card-line); line-height:1.9; font-size:15px; color:var(--ink)}
+.about h3{margin:0 0 8px; font-size:18px; color:var(--navy-900); font-weight:900}
+.about p{margin:0 0 10px}
+.about p:last-child{margin-bottom:0}
+
+.site-footer{
+  margin-top:34px; background:linear-gradient(180deg,var(--navy),var(--navy-950));
+  border-top:2px solid var(--gold); color:#fff; padding:22px 0 26px;
+}
+.site-footer .credit{text-align:center; font-weight:800; font-size:14px; color:#fff}
+.site-footer .meta{text-align:center; font-size:12px; color:rgba(255,255,255,.65); margin-top:8px; line-height:1.9}
+.site-footer .meta a{color:var(--gold-soft)}
+
+/* زرار الموسيقى */
+.music{
+  position:fixed; inset-inline-end:12px; bottom:14px; z-index:150;
+  display:flex; align-items:center; gap:8px; cursor:pointer; font-family:inherit;
+  min-height:48px; padding:0 16px; border-radius:999px;
+  border:1.5px solid rgba(243,215,127,.7); color:#fff; font-weight:800; font-size:14px;
+  background:linear-gradient(180deg,var(--navy),var(--navy-950));
+  box-shadow:0 12px 22px -10px rgba(6,23,63,.75), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.music .ic{font-size:16px; color:var(--gold-soft)}
+.music[aria-pressed="true"]{background:linear-gradient(180deg,var(--gold-soft),var(--gold)); color:var(--navy-900); border-color:transparent}
+.music[aria-pressed="true"] .ic{color:var(--navy-900)}
+
+
+/* ============ بابا نويل ============ */
+.santa-mini{
+  position:absolute; inset-inline-end:14px; bottom:76px; width:64px; height:auto;
+  transform-origin:bottom center; animation:santa-bob 4s ease-in-out infinite;
+}
+@keyframes santa-bob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-6px) rotate(1.4deg)}}
+.santa-mini .belly{transform-origin:30px 70px; animation:santa-laugh 4s ease-in-out infinite}
+@keyframes santa-laugh{0%,100%{transform:scale(1,1)}46%{transform:scale(1.035,.955)}}
+.santa-mini .arm{transform-origin:39px 46px; animation:santa-wave 5.2s ease-in-out infinite}
+@keyframes santa-wave{0%,62%,100%{transform:rotate(0)}70%{transform:rotate(-22deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-16deg)}}
+.santa-bubble{
+  position:absolute; inset-inline-end:16px; bottom:148px;
+  background:#fff; color:var(--navy-900); font-size:12px; font-weight:800;
+  padding:5px 10px; border-radius:13px; border:1.5px solid var(--gold);
+  box-shadow:0 8px 16px -8px rgba(6,23,63,.45);
+  opacity:0; animation:santa-talk 15s ease-in-out infinite;
+}
+@keyframes santa-talk{
+  0%,70%{opacity:0; transform:translateY(5px) scale(.94)}
+  76%,90%{opacity:1; transform:translateY(0) scale(1)}
+  100%{opacity:0; transform:translateY(-5px) scale(.97)}
+}
+/* الزلاجة بتعدي كل دقيقة تقريباً */
+.sleigh{
+  position:absolute; inset-inline-start:0; top:72px; width:118px; height:auto;
+  opacity:0; animation:sleigh-run 62s linear infinite; will-change:transform;
+}
+.sleigh svg{display:block; width:100%; height:auto; animation:sleigh-bob 2.8s ease-in-out infinite}
+@keyframes sleigh-run{
+  0%{transform:translateX(calc(100vw + 30px)); opacity:0}
+  1.5%{opacity:1}
+  23%{transform:translateX(-170px); opacity:1}
+  24%{opacity:0}
+  100%{transform:translateX(-170px); opacity:0}
+}
+@keyframes sleigh-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+
+/* موبايل */
+@media(max-width:719px){
+  .hero{padding:24px 18px 22px; border-radius:22px}
+  .hh-title h1{font-size:15.5px; padding:4px 11px}
+  .logo{width:44px; height:44px; font-size:11px}
+  .tree{width:86px; opacity:.5}
+  .santa-mini{width:52px; bottom:70px}
+  .santa-bubble{bottom:132px; font-size:11px}
+  .sleigh{width:92px; top:66px}
+  .count .num{font-size:28px}
+  .edge{height:80px}
+  .pvbar{font-size:12px}
+  .pvbar .modes{margin-inline-start:0; width:100%}
+}
+
+/* تقليل الحركة */
+@media (prefers-reduced-motion: reduce){
+  .bulb,.bauble,.flake,.edge,.tree .star,.santa-mini,.santa-mini .belly,.santa-mini .arm,.sleigh,.sleigh svg,.santa-bubble{animation:none !important}
+  .sleigh,.santa-bubble{display:none}
+  .flake{display:none}
+  .bulb{opacity:.8}
+}
+html.calm .bulb,html.calm .bauble,html.calm .flake,html.calm .edge,html.calm .tree .star,html.calm .santa-mini,html.calm .santa-mini .belly,html.calm .santa-mini .arm,html.calm .sleigh,html.calm .sleigh svg,html.calm .santa-bubble{animation:none !important}
+html.calm .sleigh,html.calm .santa-bubble{display:none}
+html.calm .flake{display:none}
+html.calm .bulb{opacity:.8}
+</style>
+</head>
+<body>
+
+<!-- شريط المعاينة -->
+<div class="pvbar" id="pvbar">
+  <span class="tag">معاينة تصميم · مش الموقع الرسمي</span>
+  <div class="modes">
+    <button type="button" data-mode="enter" id="mEnter">أ) شاشة دخول</button>
+    <button type="button" data-mode="touch" id="mTouch">ب) تشغيل من أول لمسة</button>
+    <button type="button" id="calmBtn">تقليل الحركة</button>
+  </div>
+</div>
+
+<!-- شجرة الكريسماس خلف المحتوى (مش بتغطي الكلام) -->
+<div class="xmas back" id="xmasBack" aria-hidden="true">
+  <svg class="tree" viewBox="0 0 120 190" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1B4AA0"/><stop offset="1" stop-color="#091F52"/>
+      </linearGradient>
+      <linearGradient id="tgold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F3D77F"/><stop offset="1" stop-color="#D9A52C"/>
+      </linearGradient>
+    </defs>
+    <rect x="55" y="150" width="10" height="26" rx="3" fill="#8A6208"/>
+    <polygon points="60,52 96,108 24,108" fill="url(#tg)"/>
+    <polygon points="60,80 104,140 16,140" fill="url(#tg)"/>
+    <polygon points="60,110 112,168 8,168" fill="url(#tg)"/>
+    <path d="M60 52 L96 108 L24 108 Z M60 80 L104 140 L16 140 Z M60 110 L112 168 L8 168 Z" fill="none" stroke="rgba(243,215,127,.55)" stroke-width="1.5"/>
+    <circle cx="45" cy="100" r="3.4" fill="url(#tgold)"/>
+    <circle cx="76" cy="128" r="3.8" fill="url(#tgold)"/>
+    <circle cx="40" cy="152" r="3.4" fill="#C0392B"/>
+    <circle cx="86" cy="158" r="3.4" fill="url(#tgold)"/>
+    <circle cx="60" cy="136" r="3.2" fill="#C0392B"/>
+    <g class="star">
+      <polygon points="60,18 65,34 82,34 68,44 73,60 60,50 47,60 52,44 38,34 55,34" fill="url(#tgold)"/>
+    </g>
+  </svg>
+</div>
+
+<!-- طبقة الزينة -->
+<div class="xmas" id="xmas" aria-hidden="true">
+  <svg class="garland" id="garland" width="100%" height="120" viewBox="0 0 1200 120" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8A6208"/><stop offset=".5" stop-color="#D9A52C"/><stop offset="1" stop-color="#8A6208"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div id="bulbs"></div>
+  <div id="baubles"></div>
+  <div id="snow"></div>
+
+  <!-- بابا نويل صغير على الجنب -->
+  <svg class="santa-mini" viewBox="0 0 60 100" role="img" aria-hidden="true">
+    <g class="belly">
+      <rect x="22" y="74" width="7" height="13" rx="3" fill="#0B2559"/>
+      <rect x="31" y="74" width="7" height="13" rx="3" fill="#0B2559"/>
+      <rect x="18" y="84" width="13" height="7" rx="3.5" fill="#101820"/>
+      <rect x="29" y="84" width="13" height="7" rx="3.5" fill="#101820"/>
+      <path d="M20 42 Q30 37 40 42 L44 72 Q30 79 16 72 Z" fill="#C0392B"/>
+      <path d="M16 42 Q30 36 44 42 L44 46 Q30 41 16 46 Z" fill="#fff"/>
+      <rect x="27" y="42" width="6" height="31" fill="#fff" opacity=".92"/>
+      <rect x="16" y="60" width="28" height="7" fill="#0B2559"/>
+      <rect x="26" y="60" width="8" height="7" fill="url(#tgold2)"/>
+      <circle cx="30" cy="30" r="9.5" fill="#F3C9A6"/>
+      <path d="M20.5 31 Q30 47 39.5 31 Q37 45 30 47 Q23 45 20.5 31" fill="#fff"/>
+      <path d="M22 22 L38 22 L34 6 Q30 1 26 6 Z" fill="#C0392B"/>
+      <rect x="20" y="20" width="20" height="6" rx="3" fill="#fff"/>
+      <circle cx="30" cy="4" r="5" fill="#fff"/>
+      <circle cx="27" cy="29" r="1.3" fill="#0B2559"/>
+      <circle cx="33" cy="29" r="1.3" fill="#0B2559"/>
+    </g>
+    <g class="arm">
+      <rect x="36" y="44" width="7" height="18" rx="3.5" fill="#C0392B"/>
+      <circle cx="39.5" cy="64" r="4.6" fill="#fff"/>
+    </g>
+    <defs>
+      <linearGradient id="tgold2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F3D77F"/><stop offset="1" stop-color="#D9A52C"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <span class="santa-bubble">هو هو هو</span>
+
+  <!-- بابا نويل راكب الزلاجة -->
+  <div class="sleigh" aria-hidden="true">
+    <svg viewBox="0 0 130 74">
+      <g stroke="url(#tgold3)" stroke-width="2.4" stroke-linecap="round" opacity=".75">
+        <path d="M4 30 h16"/><path d="M0 40 h12"/><path d="M6 50 h14"/>
+      </g>
+      <path d="M30 40 Q46 32 70 32 L104 32 Q116 33 118 44 L116 52 Q72 60 34 52 Z" fill="#C0392B"/>
+      <path d="M30 40 Q46 32 70 32 L104 32 Q116 33 118 44" fill="none" stroke="#F3D77F" stroke-width="2"/>
+      <path d="M22 58 Q74 66 120 56" fill="none" stroke="#D9A52C" stroke-width="3" stroke-linecap="round"/>
+      <path d="M120 56 q8 -2 8 -9" fill="none" stroke="#D9A52C" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="100" cy="36" rx="12" ry="10" fill="#8A6208"/>
+      <ellipse cx="100" cy="33" rx="9" ry="7" fill="#A87B14"/>
+      <g>
+        <path d="M66 34 Q74 30 82 34 L84 50 Q74 54 64 50 Z" fill="#C0392B"/>
+        <circle cx="74" cy="26" r="7" fill="#F3C9A6"/>
+        <path d="M68 27 Q74 38 80 27 Q78 36 74 38 Q70 36 68 27" fill="#fff"/>
+        <path d="M69 20 L79 20 L76 12 Q74 9 72 12 Z" fill="#C0392B"/>
+        <rect x="68" y="19" width="12" height="4" rx="2" fill="#fff"/>
+        <circle cx="72" cy="25.5" r="1" fill="#0B2559"/>
+        <circle cx="76" cy="25.5" r="1" fill="#0B2559"/>
+      </g>
+      <defs>
+        <linearGradient id="tgold3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F3D77F"/><stop offset="1" stop-color="#D9A52C"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="edge top"></div>
+  <div class="edge bottom"></div>
+</div>
+
+<!-- شاشة الدخول -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <h2>أهلاً بك في مكتبة مكة المكرمة</h2>
+    <p>اضغط للدخول وتشغيل موسيقى العيد الهادية.</p>
+    <button class="enter" type="button" id="gateEnter">اضغط للدخول</button>
+    <div><button class="quiet" type="button" id="gateQuiet">الدخول بدون موسيقى</button></div>
+    <div class="hint">الموسيقى هادية وبتتوقف في أي وقت من زرار الصوت تحت</div>
+  </div>
+</div>
+
+<!-- الموقع -->
+<div class="site">
+  <div class="topbar">محافظة بورسعيد - إدارة شمال التعليمية</div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="hh-top">
+        <div class="logo">شعار<br>المدرسة</div>
+        <div class="hh-title"><h1>مكتبة مدرسة مكة المكرمة الرسمية لغات</h1></div>
+        <button class="nav-toggle" type="button" aria-label="القائمة">☰</button>
+      </div>
+      <nav class="main-nav" aria-label="القائمة الرئيسية">
+        <a href="#" class="on">الرئيسية</a>
+        <a href="#">الفهرس</a>
+        <a href="#">حجز كتاب</a>
+        <a href="#">المسابقة</a>
+        <a href="#">ركن الأطفال</a>
+        <a href="#">المساعد الذكي</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="l1">أهلاً بيك في مكتبتك</p>
+      <h2>مكتبتك أقرب إليك</h2>
+      <p>ابحث في الفهرس، احجز كتابك، واستلمه من المكتبة يوم حضورك.</p>
+      <div class="search">
+        <input type="search" placeholder="ابحث باسم الكتاب أو الموضوع أو المؤلف" aria-label="بحث في الفهرس">
+        <button type="button" aria-label="بحث">⌕</button>
+      </div>
+      <div class="count" id="count" aria-live="polite">
+        <span class="lbl">باقي على السنة الجديدة</span>
+        <span class="num" id="cDays">21</span>
+        <span class="unit">يوم</span>
+        <span class="small" id="cTime">00:00:00</span>
+      </div>
+    </section>
+
+    <section class="tiles">
+      <div class="tile">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 3v18"/></svg></span>
+        <span><strong>حجز كتاب</strong><small>اختار كتابك وجهزناه لك</small></span>
+      </div>
+      <div class="tile">
+        <span class="ico gold"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></span>
+        <span><strong>الفهرس الإلكتروني</strong><small>كل كتب المكتبة بأقسامها</small></span>
+      </div>
+      <div class="tile">
+        <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></span>
+        <span><strong>المساعد الذكي</strong><small>يسألك ويقترح لك قرايتك</small></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-h">أحدث ما أُضيف إلى الفهرس <span>تحديث أسبوعي</span></div>
+      <div class="rows">
+        <div class="row"><span class="dot" style="background:#1B4AA0"></span><span class="t"><b>رحلة في عالم النبات</b><small>العلوم · 580 · قسم العلوم</small></span><span class="st">متاح</span></div>
+        <div class="row"><span class="dot" style="background:#8B2635"></span><span class="t"><b>حكايات من التراث الشعبي</b><small>الأدب · 810 · قسم الأدب</small></span><span class="st">متاح</span></div>
+        <div class="row"><span class="dot" style="background:#D9A52C"></span><span class="t"><b>الرياضيات في حياتنا</b><small>الرياضيات · 510 · قسم العلوم</small></span><span class="st">محجوز</span></div>
+      </div>
+    </section>
+
+    <section class="about">
+      <h3>عن المكتبة</h3>
+      <p>مكتبة مدرسة مكة المكرمة الرسمية لغات في خدمة الطلاب والمعلمين وإدارة المدرسة. تحجز الكتاب من الموقع، وتجي تستلمه من المكتبة في يوم حضورك، وتقدر ترجع لنا لو محتاج مساعدة في اختيار كتاب يناسب مستواك.</p>
+      <p>بنحدّث الفهرس كل أسبوع بكتب جديدة من معرض الكتاب والمكتبات الشريكة، وبنعلن نتايج مسابقة القراءة الأسبوعية على لوحة الشرف.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="credit">إعداد وتطوير محمد حامد</div>
+      <div class="meta">
+        صفحة معاينة لتصميم زينة الكريسماس، مش الموقع الرسمي.<br>
+        الموسيقى: <b>Jingle Bells (Calm)</b> — Kevin MacLeod (incompetech.com) ·
+        <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons BY 3.0</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Jingle_Bells_(Calm)_(ISRC_USUAN1100188).mp3" target="_blank" rel="noopener">المصدر</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<button class="music" id="musicBtn" type="button" aria-pressed="false">
+  <span class="ic">♪</span><span id="musicTxt">الموسيقى مطفية</span>
+</button>
+<audio id="bgm" src="jingle-bells-calm-km.mp3" loop preload="none"></audio>
+
+<script>
+(function(){
+  "use strict";
+  var reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- شريط المعاينة: قياس ارتفاعه ---------- */
+  var pvbar = document.getElementById('pvbar');
+  function syncBar(){
+    document.documentElement.style.setProperty('--pvbar', pvbar.offsetHeight + 'px');
+  }
+  syncBar();
+
+  /* ---------- حبل الأنوار ---------- */
+  var garland = document.getElementById('garland');
+  var bulbsBox = document.getElementById('bulbs');
+  var baublesBox = document.getElementById('baubles');
+  var snowBox = document.getElementById('snow');
+
+  function buildLights(){
+    var W = document.documentElement.clientWidth || window.innerWidth;
+    var n = Math.max(7, Math.min(26, Math.round(W / 74)));
+    var amp = Math.min(52, W * 0.055);
+    var baseY = 20;
+    var pts = [], i;
+    for (i = 0; i <= n; i++){
+      var x = (i / n) * W;
+      var y = baseY + amp * Math.sin(Math.PI * (i / n));
+      pts.push([x, y]);
+    }
+    var d = pts.map(function(p, idx){ return (idx ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    garland.setAttribute('viewBox', '0 0 ' + W + ' 120');
+    var path = garland.querySelector('path');
+    if (!path){
+      path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('fill','none');
+      path.setAttribute('stroke','url(#wire)');
+      path.setAttribute('stroke-width','2');
+      garland.appendChild(path);
+    }
+    path.setAttribute('d', d);
+
+    bulbsBox.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    for (i = 0; i < n; i++){
+      var bx = (pts[i][0] + pts[i+1][0]) / 2;
+      var by = (pts[i][1] + pts[i+1][1]) / 2 + 6;
+      var b = document.createElement('i');
+      b.className = 'bulb';
+      b.style.left = (bx - 4.5).toFixed(1) + 'px';
+      b.style.top = by.toFixed(1) + 'px';
+      b.style.animationDelay = (i * 0.17).toFixed(2) + 's';
+      frag.appendChild(b);
+    }
+    bulbsBox.appendChild(frag);
+  }
+
+  /* ---------- الكرات المتدلية ---------- */
+  function buildBaubles(){
+    var W = document.documentElement.clientWidth || window.innerWidth;
+    var small = W < 720;
+    var list = small
+      ? [{p:22,t:34,s:17},{p:58,t:46,s:19},{p:84,t:30,s:15}]
+      : [{p:12,t:44,s:20},{p:31,t:64,s:24},{p:49,t:38,s:18},{p:66,t:58,s:22},{p:85,t:40,s:19},{p:95,t:66,s:23}];
+    baublesBox.innerHTML = '';
+    list.forEach(function(o, idx){
+      var el = document.createElement('div');
+      el.className = 'bauble' + (idx % 3 === 1 ? ' red' : '');
+      el.style.left = o.p + '%';
+      el.style.setProperty('--thread', o.t + 'px');
+      el.style.setProperty('--sz', o.s + 'px');
+      el.style.animationDelay = (idx * 0.55).toFixed(2) + 's';
+      el.innerHTML = '<i></i><b></b>';
+      baublesBox.appendChild(el);
+    });
+  }
+
+  /* ---------- الثلج ---------- */
+  function buildSnow(){
+    if (reduceQuery.matches) { snowBox.innerHTML = ''; return; }
+    var W = document.documentElement.clientWidth || window.innerWidth;
+    var n = W < 720 ? 14 : 26;
+    snowBox.innerHTML = '';
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < n; i++){
+      var f = document.createElement('span');
+      var sz = (Math.random() * 3 + 2.4).toFixed(1);
+      f.className = 'flake';
+      f.style.width = sz + 'px';
+      f.style.height = sz + 'px';
+      f.style.left = (Math.random() * 100).toFixed(2) + '%';
+      f.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+      f.style.setProperty('--dx', ((Math.random() * 60 - 30).toFixed(0)) + 'px');
+      f.style.animationDuration = (11 + Math.random() * 7).toFixed(1) + 's';
+      f.style.animationDelay = '-' + (Math.random() * 14).toFixed(1) + 's';
+      frag.appendChild(f);
+    }
+    snowBox.appendChild(frag);
+  }
+
+  function rebuild(){ syncBar(); buildLights(); buildBaubles(); buildSnow(); }
+  rebuild();
+  var rt;
+  window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(rebuild, 180); });
+
+  /* ---------- العداد التنازلي: رأس السنة ١ يناير ٢٠٢٧ ---------- */
+  var daysEl = document.getElementById('cDays');
+  var timeEl = document.getElementById('cTime');
+  function target(){
+    var now = new Date();
+    var y = now.getFullYear();
+    var t = new Date(y + 1, 0, 1, 0, 0, 0);   /* 1 يناير من السنة القادمة */
+    return t;
+  }
+  function tick(){
+    var diff = target().getTime() - Date.now();
+    if (diff < 0) diff = 0;
+    var secs = Math.floor(diff / 1000);
+    var d = Math.floor(secs / 86400);
+    var h = Math.floor((secs % 86400) / 3600);
+    var m = Math.floor((secs % 3600) / 60);
+    var s = secs % 60;
+    daysEl.textContent = d;
+    timeEl.textContent = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- الموسيقى ---------- */
+  var audio = document.getElementById('bgm');
+  var btn = document.getElementById('musicBtn');
+  var btnTxt = document.getElementById('musicTxt');
+  var gate = document.getElementById('gate');
+  var mode = (new URLSearchParams(location.search).get('mode') === 'touch') ? 'touch' : 'enter';
+  var started = false;
+
+  function paint(on){
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btnTxt.textContent = on ? 'الموسيقى شغالة' : 'الموسيقى مطفية';
+  }
+  function play(){
+    audio.volume = 0.35;
+    var p = audio.play();
+    if (p && p.then) {
+      p.then(function(){ paint(true); }).catch(function(){ paint(false); });
+    } else {
+      paint(!audio.paused);
+    }
+  }
+  function pause(){ audio.pause(); paint(false); }
+
+  btn.addEventListener('click', function(){
+    started = true;
+    if (audio.paused) { play(); } else { pause(); }
+  });
+
+  /* زرار تقليل الحركة */
+  var calmBtn = document.getElementById('calmBtn');
+  calmBtn.addEventListener('click', function(){
+    var on = document.documentElement.classList.toggle('calm');
+    calmBtn.classList.toggle('on', on);
+    calmBtn.textContent = on ? 'الحركة مقللة' : 'تقليل الحركة';
+  });
+
+  /* أوضاع التشغيل */
+  var mEnter = document.getElementById('mEnter');
+  var mTouch = document.getElementById('mTouch');
+  function markMode(){
+    mEnter.classList.toggle('on', mode === 'enter');
+    mTouch.classList.toggle('on', mode === 'touch');
+  }
+  markMode();
+  mEnter.addEventListener('click', function(){ location.search = '?mode=enter'; });
+  mTouch.addEventListener('click', function(){ location.search = '?mode=touch'; });
+
+  if (mode === 'enter'){
+    gate.classList.add('show');
+    document.getElementById('gateEnter').addEventListener('click', function(){
+      gate.classList.remove('show');
+      started = true;
+      play();
+    });
+    document.getElementById('gateQuiet').addEventListener('click', function(){
+      gate.classList.remove('show');
+      paint(false);
+    });
+  } else {
+    gate.classList.remove('show');
+    var firstTouch = function(){
+      if (started) return;
+      started = true;
+      play();
+      off();
+    };
+    function off(){
+      ['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){
+        window.removeEventListener(ev, firstTouch, true);
+      });
+    }
+    ['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){
+      window.addEventListener(ev, firstTouch, {capture:true, passive:true});
+    });
+    /* محاولة تشغيل مباشرة (المتصفح ممكن يمنعها) */
+    play();
+  }
+
+  window.addEventListener('pagehide', function(){ audio.pause(); });
+})();
+</script>
+</body>
+</html>
