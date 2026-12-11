@@ -398,7 +398,7 @@ html.calm .hero-santa,html.calm .hero-santa .belly,html.calm .hero-santa .arm,ht
 @media (max-width:899px){.hero-tree,.hero-gifts{display:none}}
 
 /* ستاند الزينة تحت الهيدر (موبايل) */
-.xmas-stage{position:relative;display:none;height:250px;overflow:hidden;
+.xmas-stage{position:relative;display:none;height:260px;overflow:hidden;
   background:
     radial-gradient(420px 190px at 50% 108%,rgba(217,165,44,.30),transparent 70%),
     radial-gradient(600px 260px at 50% 0%,rgba(27,74,160,.55),transparent 70%),
@@ -415,7 +415,7 @@ html.calm .hero-santa,html.calm .hero-santa .belly,html.calm .hero-santa .arm,ht
   .count-wrap .count .num{font-size:46px}
   .count-wrap .count .lbl{font-size:15px}
   .count-wrap .count .small{font-size:12.5px}
-  .xmas-stage{height:230px}
+  .xmas-stage{height:250px}
   .xmas-stage .stage-tree{width:132px;bottom:-2px}
   .xmas-stage .stage-santa{width:80px;inset-inline-end:auto;inset-inline-start:8px;bottom:10px}
   .xmas-stage .stage-gifts{width:96px;height:46px;inset-inline-start:50%;transform:translateX(50%);bottom:6px}
@@ -431,6 +431,8 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 .art{display:block;pointer-events:none}
 .art-sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;opacity:0;transition:opacity .45s ease}
 .art-ok .art-sky{opacity:1}
+@media (max-width:899px){.xmas-stage .art-sky{object-position:center 45%}}
+.hero .art-sky{object-position:center 30%}
 .art-center{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto;max-width:94%;object-fit:contain;object-position:bottom center;z-index:1;opacity:0;transition:opacity .45s ease}
 @media (min-width:900px){
   .hero .art-center{left:12px;transform:none;height:92%;max-width:46%;object-position:bottom left}
@@ -599,8 +601,8 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 
   <main class="wrap">
     <section class="hero" id="heroScene">
-      <img class="art art-sky" src="assets/scene-desktop.png" alt="" aria-hidden="true" data-art="sky">
-      <img class="art art-center" src="assets/tree-santa-gifts.png" alt="" aria-hidden="true" data-art="center">
+      <img class="art art-sky" alt="" aria-hidden="true" data-art="sky">
+      <img class="art art-center" alt="" aria-hidden="true" data-art="center">
       <p class="l1">أهلاً بيك في مكتبتك</p>
       <h2>مكتبتك أقرب إليك</h2>
       <p>ابحث في الفهرس، احجز كتابك، واستلمه من المكتبة يوم حضورك.</p>
@@ -1010,6 +1012,9 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 })();
 </script>
 
+<script src="art-sky.js"></script>
+<script src="art-mob.js"></script>
+<script src="art-center.js"></script>
 <script>
 (function(){
   "use strict";
@@ -1152,32 +1157,38 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
   }
 
   /* ---------- توصيل الصور: لو اتحملت تخفي الأشكال، ولو فشلت تسيبها ---------- */
-  function wireArt(container){
+  function wireArt(container, map){
     if (!container) return;
-    var arts = container.querySelectorAll('img[data-art]');
-    if (!arts.length) return;
-    var pending = 0, okCount = 0;
-    Array.prototype.forEach.call(arts, function(img){
+    var list = [];
+    Array.prototype.forEach.call(container.querySelectorAll('img[data-art]'), function(img){
+      var uri = map && map[img.getAttribute('data-art')];
+      if (uri){ img.src = uri; list.push(img); }
+    });
+    if (!list.length){ container.classList.add('art-fail'); return; }
+    var total = list.length, okCount = 0, failed = false;
+    list.forEach(function(img){
       var done = false;
       function ok(){
         if (done) return; done = true; okCount++;
-        if (okCount > 0) container.classList.add('art-ok');
-        container.classList.remove('art-fail');
+        if (okCount === total && !failed){
+          container.classList.add('art-ok');
+          container.classList.remove('art-fail');
+        }
       }
       function bad(){
-        if (done) return; done = true; pending--;
-        if (okCount === 0 && pending <= 0) container.classList.add('art-fail');
+        if (done) return; done = true; failed = true;
+        container.classList.remove('art-ok');
+        container.classList.add('art-fail');
       }
-      pending++;
       if (img.complete && img.naturalWidth > 0) { ok(); }
       else {
         img.addEventListener('load', ok);
         img.addEventListener('error', bad);
-        setTimeout(function(){ if (!done && img.naturalWidth === 0) bad(); }, 8000);
+        setTimeout(function(){ if (!done) bad(); }, 8000);
       }
     });
   }
-  wireArt(document.getElementById('heroScene'));
+  wireArt(document.getElementById('heroScene'), {sky: window.__ART_SKY, center: window.__ART_CENTER});
 
   /* ---------- ستاند الزينة تحت الهيدر (موبايل) ---------- */
   if (W < 900){
@@ -1186,8 +1197,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
       var st = document.createElement('section');
       st.className = 'xmas-stage';
       st.setAttribute('aria-hidden', 'true');
-      st.innerHTML = '<img class="art art-sky" src="assets/scene-mobile.png" alt="" aria-hidden="true" data-art="sky">'
-        + '<img class="art art-center" src="assets/tree-santa-gifts.png" alt="" aria-hidden="true" data-art="center">'
+      st.innerHTML = '<img class="art art-sky" alt="" aria-hidden="true" data-art="sky">'
         + '<div class="glow"></div>'
         + '<div class="stage-tree">' + TREE + '</div>'
         + '<div class="stage-santa">' + SANTA + '</div>'
@@ -1195,7 +1205,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
       var sl = document.querySelector('.sleigh');
       if (sl){ var sc = sl.cloneNode(true); sc.className = 'stage-sleigh'; st.appendChild(sc); }
       main.parentNode.insertBefore(st, main);
-      wireArt(st);
+      wireArt(st, {sky: window.__ART_MOB});
       var cnt = document.getElementById('count');
       if (cnt){
         var cw = document.createElement('div');
