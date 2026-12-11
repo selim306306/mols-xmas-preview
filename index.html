@@ -364,6 +364,8 @@ html.calm .spark,html.calm .sleigh2,html.calm .garland2{display:none}
 .bauble i{height:22px !important}
 .xmas .sleigh{width:118px !important;top:32px !important}
 .xmas .sleigh2{top:32px !important}
+/* شريط المحافظة فوق الزينة: الأنوار تعدّي من وراه */
+.topbar{position:relative;z-index:130}
 @media (max-width:899px){.xmas .sleigh{display:none}}
 .stage-sleigh{position:absolute;top:8px;inset-inline-start:0;width:116px;opacity:0;animation:sleigh-run2 24s linear infinite}
 .stage-sleigh svg{display:block;width:100%;height:auto;animation:sleigh-bob 2.8s ease-in-out infinite}
@@ -1024,7 +1026,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
       var el = document.createElement('i');
       el.className = 'spark';
       el.style.left = (Math.random() < 0.5 ? (Math.random() * 9).toFixed(2) : (91 + Math.random() * 9).toFixed(2)) + '%';
-      el.style.top = (Math.random() * 86 + 5).toFixed(2) + '%';
+      el.style.top = (Math.random() * 50 + 26).toFixed(2) + '%';
       el.style.animationDelay = (Math.random() * 3.2).toFixed(2) + 's';
       el.style.transform = 'scale(' + (0.6 + Math.random() * 1).toFixed(2) + ')';
       sp.appendChild(el);
