@@ -360,7 +360,12 @@ html.calm .bulb{opacity:.8}
 html.calm .spark,html.calm .sleigh2,html.calm .garland2{display:none}
 /* مساحة فاضية فوق الاسم والشعار تدي الزينة مكان من غير ما تلمسهم */
 .site-header{padding-top:78px}
-@media (max-width:899px){.site-header{padding-top:92px}}
+@media (max-width:899px){
+  .site-header{padding-top:76px}
+  .main-nav a{font-size:13px;min-height:38px;padding:5px 11px}
+  .main-nav{gap:6px;margin-top:10px}
+  .hh-title h1{font-size:15px}
+}
 .bauble i{height:22px !important}
 .xmas .sleigh{width:118px !important;top:32px !important}
 .xmas .sleigh2{top:32px !important}
@@ -401,8 +406,12 @@ html.calm .stage-sleigh{display:none}
   .count-wrap .count .num{font-size:46px}
   .count-wrap .count .lbl{font-size:15px}
   .count-wrap .count .small{font-size:12.5px}
-  .xmas-stage{height:198px}
-  .xmas-stage .stage-tree{width:166px}
+  .xmas-stage{height:230px}
+  .xmas-stage .stage-tree{width:132px;bottom:-2px}
+  .xmas-stage .stage-santa{width:80px;inset-inline-end:auto;inset-inline-start:8px;bottom:10px}
+  .xmas-stage .stage-gifts{width:96px;height:46px;inset-inline-start:50%;transform:translateX(50%);bottom:6px}
+  .music{width:52px;height:52px;padding:0;border-radius:50%;justify-content:center}
+  .music #musicTxt{display:none}
 }
 .xmas-stage .glow{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:260px;height:90px;background:radial-gradient(closest-side,rgba(243,215,127,.35),transparent);pointer-events:none}
 .star-glow{animation:starglow 3.4s ease-in-out infinite;transform-origin:center}
@@ -693,8 +702,8 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     var W = document.documentElement.clientWidth || window.innerWidth;
     var n = Math.max(7, Math.min(26, Math.round(W / 74)));
     var small = W < 720;
-    var amp = small ? 20 : 22;
-    var baseY = small ? 40 : 34;
+    var amp = small ? 10 : 22;
+    var baseY = small ? 34 : 34;
     var pts = [], i;
     for (i = 0; i <= n; i++){
       var x = (i / n) * W;
@@ -1045,8 +1054,8 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 
     /* ---------- حبل أنوار تاني بألوان ---------- */
     var n = Math.max(6, Math.min(30, Math.round(W / 92)));
-    var amp = 14;
-    var baseY = W < 720 ? 68 : 58;
+    var amp = 10;
+    var baseY = W < 720 ? 58 : 58;
     var pts = [], i2;
     for (i2 = 0; i2 <= n; i2++){
       var x = (i2 / n) * W;
