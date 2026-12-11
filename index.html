@@ -440,6 +440,10 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 .art-ok .art-center{opacity:1}
 .art-ok .hero-tree,.art-ok .hero-gifts,.art-ok .hero-santa,
 .art-ok .stage-tree,.art-ok .stage-santa,.art-ok .stage-gifts{opacity:0;transition:opacity .45s ease}
+/* مع الصور الحقيقية: مفيش رسومات CSS في السما */
+.art-ok .stage-sleigh,.art-ok .sleigh,.art-ok .sleigh2{display:none}
+/* الموبايل: الصورة الكبيرة في ستاند الزينة بس، مش ورا كلام الهيرو */
+@media (max-width:899px){.hero .art-center{display:none}}
 .art-fail .art{display:none}
 .hero .l1,.hero h2,.hero>p,.hero .search,.hero .count{position:relative;z-index:2}
 .xmas-stage .count-wrap{position:relative;z-index:2}
