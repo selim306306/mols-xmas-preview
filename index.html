@@ -1122,6 +1122,9 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
         + '<div class="stage-tree">' + TREE + '</div>'
         + '<div class="stage-santa">' + SANTA + '</div>'
         + '<div class="stage-gifts"><i class="gift g1"></i><i class="gift g2"></i><i class="gift g3"></i></div>';
+      var sl = document.querySelector('.sleigh');
+      if (sl){ var sc = sl.cloneNode(true); sc.className = 'stage-sleigh'; st.appendChild(sc); }
+      main.parentNode.insertBefore(st, main);
       var cnt = document.getElementById('count');
       if (cnt){
         var cw = document.createElement('div');
@@ -1129,9 +1132,6 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
         cw.appendChild(cnt);
         st.parentNode.insertBefore(cw, st);
       }
-      var sl = document.querySelector('.sleigh');
-      if (sl){ var sc = sl.cloneNode(true); sc.className = 'stage-sleigh'; st.appendChild(sc); }
-      main.parentNode.insertBefore(st, main);
     }
   }
 })();
