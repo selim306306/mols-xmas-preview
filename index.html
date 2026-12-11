@@ -333,7 +333,7 @@ body{
 
 /* تقليل الحركة */
 @media (prefers-reduced-motion: reduce){
-  .bulb,.bauble,.flake,.edge,.tree .star,.santa-mini,.santa-mini .belly,.santa-mini .arm,.sleigh,.sleigh svg,.santa-bubble,.foot-deco .fsanta,.foot-deco .b{animation:none !important}
+  .bulb,.bauble,.flake,.edge,.tree .star,.santa-mini,.santa-mini .belly,.santa-mini .arm,.sleigh,.sleigh svg,.santa-bubble,.foot-deco .fsanta,.foot-deco .b,.hero-santa,.hero-santa .belly,.hero-santa .arm,.hero-santa .hs-b{animation:none !important}
   .sleigh,.santa-bubble{display:none}
   .flake{display:none}
   .bulb{opacity:.8}
@@ -376,6 +376,15 @@ html.calm .spark,html.calm .sleigh2,html.calm .garland2{display:none}
 .stage-sleigh svg{display:block;width:100%;height:auto;animation:sleigh-bob 2.8s ease-in-out infinite}
 @keyframes sleigh-run2{0%{transform:translateX(calc(100vw + 24px));opacity:0}5%{opacity:1}36%{transform:translateX(-150px);opacity:1}38%{opacity:0}100%{transform:translateX(-150px);opacity:0}}
 html.calm .stage-sleigh{display:none}
+
+/* بابا نويل جوه الهيرو (ديسكتوب) */
+.hero-santa{position:absolute;inset-inline-end:206px;bottom:14px;width:96px;height:auto;animation:santa-bob 4s ease-in-out infinite;transform-origin:bottom center;pointer-events:none}
+.hero-santa svg{display:block;width:100%;height:auto}
+.hero-santa .belly{transform-origin:30px 70px;animation:santa-laugh 4s ease-in-out infinite}
+.hero-santa .arm{transform-origin:39px 46px;animation:santa-wave 5.2s ease-in-out infinite}
+.hero-santa .hs-b{position:absolute;inset-inline-start:calc(100% + 6px);bottom:58%;background:#fff;color:var(--navy-900);font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:12px;border:1.5px solid var(--gold);white-space:nowrap;animation:santa-talk 15s ease-in-out infinite}
+@media (min-width:900px){.xmas .santa-mini,.xmas .santa-bubble{display:none}}
+html.calm .hero-santa,html.calm .hero-santa .belly,html.calm .hero-santa .arm,html.calm .hero-santa .hs-b{animation:none !important}
 
 /* الشجرة الكبيرة في الهيرو (ديسكتوب) */
 .hero-tree{position:absolute;inset-inline-end:14px;bottom:0;height:282px;width:169px;pointer-events:none;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45))}
@@ -1118,6 +1127,11 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     hg.className = 'hero-gifts';
     hg.innerHTML = '<i class="gift g1"></i><i class="gift g2"></i><i class="gift g3"></i>';
     hero.appendChild(hg);
+    var hs = document.createElement('div');
+    hs.className = 'hero-santa';
+    hs.setAttribute('aria-hidden', 'true');
+    hs.innerHTML = SANTA + '<span class="hs-b">هو هو هو</span>';
+    hero.appendChild(hs);
   }
 
   /* ---------- ستاند الزينة تحت الهيدر (موبايل) ---------- */
