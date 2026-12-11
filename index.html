@@ -431,7 +431,10 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 .art{display:block;pointer-events:none}
 .art-sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;opacity:0;transition:opacity .45s ease}
 .art-ok .art-sky{opacity:1}
-.art-center{position:absolute;bottom:0;inset-inline-end:auto;inset-inline-start:0;height:94%;width:auto;max-width:62%;object-fit:contain;object-position:bottom left;z-index:1;opacity:0;transition:opacity .45s ease}
+.art-center{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto;max-width:94%;object-fit:contain;object-position:bottom center;z-index:1;opacity:0;transition:opacity .45s ease}
+@media (min-width:900px){
+  .hero .art-center{left:12px;transform:none;height:92%;max-width:46%;object-position:bottom left}
+}
 .art-ok .art-center{opacity:1}
 .art-ok .hero-tree,.art-ok .hero-gifts,.art-ok .hero-santa,
 .art-ok .stage-tree,.art-ok .stage-santa,.art-ok .stage-gifts{opacity:0;transition:opacity .45s ease}
