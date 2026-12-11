@@ -271,7 +271,7 @@ body{
 
 /* ============ بابا نويل ============ */
 .santa-mini{
-  position:absolute; inset-inline-end:14px; bottom:76px; width:64px; height:auto;
+  position:absolute; inset-inline-end:14px; bottom:76px; width:72px; height:auto;
   transform-origin:bottom center; animation:santa-bob 4s ease-in-out infinite;
 }
 @keyframes santa-bob{0%,100%{transform:translateY(0) rotate(-1.4deg)}50%{transform:translateY(-6px) rotate(1.4deg)}}
@@ -293,7 +293,7 @@ body{
 }
 /* الزلاجة بتعدي كل دقيقة تقريباً */
 .sleigh{
-  position:absolute; inset-inline-start:0; top:72px; width:118px; height:auto;
+  position:absolute; inset-inline-start:0; top:-2px; width:96px; height:auto;
   opacity:0; animation:sleigh-run 62s linear infinite; will-change:transform;
 }
 .sleigh svg{display:block; width:100%; height:auto; animation:sleigh-bob 2.8s ease-in-out infinite}
@@ -306,15 +306,24 @@ body{
 }
 @keyframes sleigh-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
 
+/* بابا نويل في الفوتر (موبايل) */
+.santa-foot{display:none; justify-content:center; align-items:flex-end; gap:10px; margin:0 0 14px}
+.santa-foot svg{width:56px; height:auto; transform-origin:bottom center; animation:santa-bob 4s ease-in-out infinite}
+.santa-foot .b{
+  background:#fff; color:var(--navy-900); font-size:11.5px; font-weight:800;
+  padding:4px 10px; border-radius:12px; border:1.5px solid var(--gold); margin-bottom:30px;
+  animation:santa-talk 15s ease-in-out infinite;
+}
+
 /* موبايل */
 @media(max-width:719px){
   .hero{padding:24px 18px 22px; border-radius:22px}
   .hh-title h1{font-size:15.5px; padding:4px 11px}
   .logo{width:44px; height:44px; font-size:11px}
   .tree{width:86px; opacity:.5}
-  .santa-mini{width:52px; bottom:70px}
-  .santa-bubble{bottom:132px; font-size:11px}
-  .sleigh{width:92px; top:66px}
+  .santa-mini,.santa-bubble{display:none}
+  .santa-foot{display:flex}
+  .sleigh{width:62px; top:-4px}
   .count .num{font-size:28px}
   .edge{height:80px}
   .pvbar{font-size:12px}
@@ -323,12 +332,12 @@ body{
 
 /* تقليل الحركة */
 @media (prefers-reduced-motion: reduce){
-  .bulb,.bauble,.flake,.edge,.tree .star,.santa-mini,.santa-mini .belly,.santa-mini .arm,.sleigh,.sleigh svg,.santa-bubble{animation:none !important}
+  .bulb,.bauble,.flake,.edge,.tree .star,.santa-mini,.santa-mini .belly,.santa-mini .arm,.sleigh,.sleigh svg,.santa-bubble,.santa-foot svg,.santa-foot .b{animation:none !important}
   .sleigh,.santa-bubble{display:none}
   .flake{display:none}
   .bulb{opacity:.8}
 }
-html.calm .bulb,html.calm .bauble,html.calm .flake,html.calm .edge,html.calm .tree .star,html.calm .santa-mini,html.calm .santa-mini .belly,html.calm .santa-mini .arm,html.calm .sleigh,html.calm .sleigh svg,html.calm .santa-bubble{animation:none !important}
+html.calm .bulb,html.calm .bauble,html.calm .flake,html.calm .edge,html.calm .tree .star,html.calm .santa-mini,html.calm .santa-mini .belly,html.calm .santa-mini .arm,html.calm .sleigh,html.calm .sleigh svg,html.calm .santa-bubble,html.calm .santa-foot svg,html.calm .santa-foot .b{animation:none !important}
 html.calm .sleigh,html.calm .santa-bubble{display:none}
 html.calm .flake{display:none}
 html.calm .bulb{opacity:.8}
@@ -533,6 +542,38 @@ html.calm .bulb{opacity:.8}
 
   <footer class="site-footer">
     <div class="wrap">
+  <div class="santa-foot" aria-hidden="true">
+    <svg viewBox="0 0 60 100">
+      <g class="belly">
+        <rect x="22" y="74" width="7" height="13" rx="3" fill="#0B2559"/>
+        <rect x="31" y="74" width="7" height="13" rx="3" fill="#0B2559"/>
+        <rect x="18" y="84" width="13" height="7" rx="3.5" fill="#101820"/>
+        <rect x="29" y="84" width="13" height="7" rx="3.5" fill="#101820"/>
+        <path d="M20 42 Q30 37 40 42 L44 72 Q30 79 16 72 Z" fill="#C0392B"/>
+        <path d="M16 42 Q30 36 44 42 L44 46 Q30 41 16 46 Z" fill="#fff"/>
+        <rect x="27" y="42" width="6" height="31" fill="#fff" opacity=".92"/>
+        <rect x="16" y="60" width="28" height="7" fill="#0B2559"/>
+        <rect x="26" y="60" width="8" height="7" fill="url(#tgold4)"/>
+        <circle cx="30" cy="30" r="9.5" fill="#F3C9A6"/>
+        <path d="M20.5 31 Q30 47 39.5 31 Q37 45 30 47 Q23 45 20.5 31" fill="#fff"/>
+        <path d="M22 22 L38 22 L34 6 Q30 1 26 6 Z" fill="#C0392B"/>
+        <rect x="20" y="20" width="20" height="6" rx="3" fill="#fff"/>
+        <circle cx="30" cy="4" r="5" fill="#fff"/>
+        <circle cx="27" cy="29" r="1.3" fill="#0B2559"/>
+        <circle cx="33" cy="29" r="1.3" fill="#0B2559"/>
+      </g>
+      <g class="arm">
+        <rect x="36" y="44" width="7" height="18" rx="3.5" fill="#C0392B"/>
+        <circle cx="39.5" cy="64" r="4.6" fill="#fff"/>
+      </g>
+      <defs>
+        <linearGradient id="tgold4" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F3D77F"/><stop offset="1" stop-color="#D9A52C"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="b">هو هو هو</span>
+  </div>
       <div class="credit">إعداد وتطوير محمد حامد</div>
       <div class="meta">
         صفحة معاينة لتصميم زينة الكريسماس، مش الموقع الرسمي.<br>
