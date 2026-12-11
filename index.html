@@ -440,6 +440,8 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 .art-ok .art-center{opacity:1}
 .art-ok .hero-tree,.art-ok .hero-gifts,.art-ok .hero-santa,
 .art-ok .stage-tree,.art-ok .stage-santa,.art-ok .stage-gifts{opacity:0;transition:opacity .45s ease}
+/* الأنوار بقت ماسكة في مكانها في الهيدر: بتتحرك مع الصفحة مش ثابتة فوق الكلام */
+.xmas .garland,.xmas .bulb,.xmas .bauble{translate:0 calc(var(--sy,0px) * -1)}
 /* مع الصور الحقيقية: مفيش رسومات CSS في السما */
 .art-ok .stage-sleigh,.art-ok .sleigh,.art-ok .sleigh2{display:none}
 /* الموبايل: الصورة الكبيرة في ستاند الزينة بس، مش ورا كلام الهيرو */
@@ -1159,6 +1161,20 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     hs.innerHTML = SANTA + '<span class="hs-b">هو هو هو</span>';
     hero.appendChild(hs);
   }
+
+  /* ---------- الأنوار تتحرك مع الصفحة ---------- */
+  (function(){
+    var X2 = document.getElementById('xmas');
+    if (!X2) return;
+    var raf = 0;
+    function apply(){
+      raf = 0;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      X2.style.setProperty('--sy', y + 'px');
+    }
+    window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(apply); }, {passive:true});
+    apply();
+  })();
 
   /* ---------- توصيل الصور: لو اتحملت تخفي الأشكال، ولو فشلت تسيبها ---------- */
   function wireArt(container, map){
