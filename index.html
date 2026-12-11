@@ -210,6 +210,10 @@ body{
 .count .num{font-size:40px; font-weight:900; color:#fff; line-height:1; font-variant-numeric:tabular-nums}
 .count .unit{font-size:14px; font-weight:800; color:#fff; opacity:.9}
 .count .small{font-size:13px; font-weight:700; color:rgba(255,255,255,.8); font-variant-numeric:tabular-nums}
+.count-txt{display:flex; align-items:center; gap:14px; min-width:0}
+.count-main{display:flex; align-items:baseline; gap:8px}
+/* إكليل ٢٠٢٧: الصورة من الموديل، وخلفيتها السودة اتشالت (شفافة) */
+.art-wreath{display:block;width:112px;height:112px;flex:none;object-fit:contain}
 
 /* كروت */
 .tiles{display:grid; grid-template-columns:1fr; gap:14px; margin:26px 0 0}
@@ -243,7 +247,15 @@ body{
 .row .t small{display:block; font-size:13px; color:var(--ink-2); font-weight:600}
 .row .st{flex:none; font-size:12px; font-weight:800; color:#0B2A66; background:var(--mist); border:1px solid rgba(14,47,112,.14); border-radius:999px; padding:4px 10px}
 
-.about{margin:26px 0 0; padding:22px; border-radius:18px; background:rgba(255,255,255,.72); border:1px solid var(--card-line); line-height:1.9; font-size:15px; color:var(--ink)}
+.about{margin:26px 0 0; padding:22px; border-radius:18px; background:rgba(255,255,255,.72); border:1px solid var(--card-line); line-height:1.9; font-size:15px; color:var(--ink);
+  display:grid; grid-template-columns:1fr; gap:14px; align-items:center}
+.about-txt{min-width:0}
+/* بابا نويل (الصورة من الموديل، معكوسة): على الشمال بمقاس ثابت */
+.art-santa{display:block;width:100%;max-width:168px;height:auto;margin-inline-start:auto;background:#fff;border:1px solid var(--card-line);border-radius:16px;padding:6px;box-shadow:0 10px 18px -12px rgba(14,47,112,.35)}
+@media (min-width:760px){
+  .about{grid-template-columns:1fr 196px; gap:26px}
+  .art-santa{max-width:196px;margin-inline-start:0}
+}
 .about h3{margin:0 0 8px; font-size:18px; color:var(--navy-900); font-weight:900}
 .about p{margin:0 0 10px}
 .about p:last-child{margin-bottom:0}
@@ -415,6 +427,10 @@ html.calm .hero-santa,html.calm .hero-santa .belly,html.calm .hero-santa .arm,ht
   .count-wrap .count .num{font-size:46px}
   .count-wrap .count .lbl{font-size:15px}
   .count-wrap .count .small{font-size:12.5px}
+  .count-wrap .count{display:grid; grid-template-columns:1fr 96px; align-items:center; gap:10px; justify-content:stretch}
+  .count-wrap .count-txt{flex-direction:column; align-items:center; gap:2px}
+  .count-wrap .count-main{gap:6px}
+  .art-wreath{width:96px;height:96px}
   .xmas-stage{min-height:250px}
   .xmas-stage .stage-tree{width:132px;bottom:-2px}
   .xmas-stage .stage-santa{width:80px;inset-inline-end:auto;inset-inline-start:8px;bottom:10px}
@@ -433,8 +449,9 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 .art-ok .art-sky{opacity:1}
 /* ستاند الموبايل: الصورة تظهر كاملة (من غير قص) والارتفاع على قدها */
 .xmas-stage .art-sky{position:static;width:100%;height:auto;display:block;object-fit:contain}
-/* تنعيم آخر الصورة عشان الأرضية تذوب في لون الستاند */
-.xmas-stage::after{content:"";position:absolute;inset-inline:0;bottom:0;height:22px;background:linear-gradient(180deg,rgba(18,57,127,0),#12397F);pointer-events:none;z-index:3}
+/* مفيش تلاشي فوق آخر الصورة: الصورة بتملا الستاند لآخره */
+.xmas-stage{padding-bottom:0}
+.xmas-stage::after{content:none}
 @media (max-width:899px){.xmas-stage .art-sky{object-position:center 45%}}
 .hero .art-sky{object-position:center 30%}
 .art-center{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto;max-width:94%;object-fit:contain;object-position:bottom center;z-index:1;opacity:0;transition:opacity .45s ease}
@@ -535,10 +552,15 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
         <button type="button" aria-label="بحث">⌕</button>
       </div>
       <div class="count" id="count" aria-live="polite">
-        <span class="lbl">باقي على السنة الجديدة</span>
-        <span class="num" id="cDays">21</span>
-        <span class="unit">يوم</span>
-        <span class="small" id="cTime">00:00:00</span>
+        <span class="count-txt">
+          <span class="lbl">باقي على السنة الجديدة</span>
+          <span class="count-main">
+            <span class="num" id="cDays">21</span>
+            <span class="unit">يوم</span>
+            <span class="small" id="cTime">00:00:00</span>
+          </span>
+        </span>
+        <img class="art art-wreath" alt="" aria-hidden="true" data-art="wreath">
       </div>
     </section>
 
@@ -566,10 +588,13 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
       </div>
     </section>
 
-    <section class="about">
+    <section class="about" id="aboutCard">
+      <div class="about-txt">
       <h3>عن المكتبة</h3>
       <p>مكتبة مدرسة مكة المكرمة الرسمية لغات في خدمة الطلاب والمعلمين وإدارة المدرسة. تحجز الكتاب من الموقع، وتجي تستلمه من المكتبة في يوم حضورك، وتقدر ترجع لنا لو محتاج مساعدة في اختيار كتاب يناسب مستواك.</p>
       <p>بنحدّث الفهرس كل أسبوع بكتب جديدة من معرض الكتاب والمكتبات الشريكة، وبنعلن نتايج مسابقة القراءة الأسبوعية على لوحة الشرف.</p>
+      </div>
+      <img class="art art-santa" alt="" aria-hidden="true" data-art="santa">
     </section>
   </main>
 
@@ -874,6 +899,8 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 <script src="art-sky.js"></script>
 <script src="art-mob.js"></script>
 <script src="art-center.js"></script>
+<script src="art-santa.js"></script>
+<script src="art-wreath.js"></script>
 <script>
 (function(){
   "use strict";
@@ -1000,6 +1027,8 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     });
   }
   wireArt(document.getElementById('heroScene'), {sky: window.__ART_SKY, center: window.__ART_CENTER});
+  wireArt(document.getElementById('aboutCard'), {santa: window.__ART_SANTA});
+  wireArt(document.getElementById('count'), {wreath: window.__ART_WREATH});
 
   /* ---------- ستاند الزينة تحت الهيدر (موبايل) ---------- */
   if (W < 900){
@@ -1008,8 +1037,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
       var st = document.createElement('section');
       st.className = 'xmas-stage';
       st.setAttribute('aria-hidden', 'true');
-      st.innerHTML = '<img class="art art-sky" alt="" aria-hidden="true" data-art="sky">'
-        + '<div class="glow"></div>';
+      st.innerHTML = '<img class="art art-sky" alt="" aria-hidden="true" data-art="sky">';
       main.parentNode.insertBefore(st, main);
       wireArt(st, {sky: window.__ART_MOB});
       var cnt = document.getElementById('count');
