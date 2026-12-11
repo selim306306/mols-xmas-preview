@@ -398,7 +398,7 @@ html.calm .hero-santa,html.calm .hero-santa .belly,html.calm .hero-santa .arm,ht
 @media (max-width:899px){.hero-tree,.hero-gifts{display:none}}
 
 /* ستاند الزينة تحت الهيدر (موبايل) */
-.xmas-stage{position:relative;display:none;height:260px;overflow:hidden;
+.xmas-stage{position:relative;display:none;height:auto;min-height:260px;padding-bottom:8px;overflow:hidden;
   background:
     radial-gradient(420px 190px at 50% 108%,rgba(217,165,44,.30),transparent 70%),
     radial-gradient(600px 260px at 50% 0%,rgba(27,74,160,.55),transparent 70%),
@@ -415,7 +415,7 @@ html.calm .hero-santa,html.calm .hero-santa .belly,html.calm .hero-santa .arm,ht
   .count-wrap .count .num{font-size:46px}
   .count-wrap .count .lbl{font-size:15px}
   .count-wrap .count .small{font-size:12.5px}
-  .xmas-stage{height:250px}
+  .xmas-stage{min-height:250px}
   .xmas-stage .stage-tree{width:132px;bottom:-2px}
   .xmas-stage .stage-santa{width:80px;inset-inline-end:auto;inset-inline-start:8px;bottom:10px}
   .xmas-stage .stage-gifts{width:96px;height:46px;inset-inline-start:50%;transform:translateX(50%);bottom:6px}
@@ -431,11 +431,15 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 .art{display:block;pointer-events:none}
 .art-sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;opacity:0;transition:opacity .45s ease}
 .art-ok .art-sky{opacity:1}
+/* ستاند الموبايل: الصورة تظهر كاملة (من غير قص) والارتفاع على قدها */
+.xmas-stage .art-sky{position:static;width:100%;height:auto;display:block;object-fit:contain}
+/* تنعيم آخر الصورة عشان الأرضية تذوب في لون الستاند */
+.xmas-stage::after{content:"";position:absolute;inset-inline:0;bottom:0;height:22px;background:linear-gradient(180deg,rgba(18,57,127,0),#12397F);pointer-events:none;z-index:3}
 @media (max-width:899px){.xmas-stage .art-sky{object-position:center 45%}}
 .hero .art-sky{object-position:center 30%}
 .art-center{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto;max-width:94%;object-fit:contain;object-position:bottom center;z-index:1;opacity:0;transition:opacity .45s ease}
 @media (min-width:900px){
-  .hero .art-center{left:12px;transform:none;height:92%;max-width:46%;object-position:bottom left}
+  .hero .art-center{left:12px;bottom:16px;transform:none;height:84%;max-width:46%;object-position:bottom left}
 }
 .art-ok .art-center{opacity:1}
 .art-ok .hero-tree,.art-ok .hero-gifts,.art-ok .hero-santa,
@@ -468,34 +472,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
   </div>
 </div>
 
-<!-- شجرة الكريسماس خلف المحتوى (مش بتغطي الكلام) -->
-<div class="xmas back" id="xmasBack" aria-hidden="true">
-  <svg class="tree" viewBox="0 0 120 190" role="img" aria-hidden="true">
-    <defs>
-      <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#1B4AA0"/><stop offset="1" stop-color="#091F52"/>
-      </linearGradient>
-      <linearGradient id="tgold" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#F3D77F"/><stop offset="1" stop-color="#D9A52C"/>
-      </linearGradient>
-    </defs>
-    <rect x="55" y="150" width="10" height="26" rx="3" fill="#8A6208"/>
-    <polygon points="60,52 96,108 24,108" fill="url(#tg)"/>
-    <polygon points="60,80 104,140 16,140" fill="url(#tg)"/>
-    <polygon points="60,110 112,168 8,168" fill="url(#tg)"/>
-    <path d="M60 52 L96 108 L24 108 Z M60 80 L104 140 L16 140 Z M60 110 L112 168 L8 168 Z" fill="none" stroke="rgba(243,215,127,.55)" stroke-width="1.5"/>
-    <circle cx="45" cy="100" r="3.4" fill="url(#tgold)"/>
-    <circle cx="76" cy="128" r="3.8" fill="url(#tgold)"/>
-    <circle cx="40" cy="152" r="3.4" fill="#C0392B"/>
-    <circle cx="86" cy="158" r="3.4" fill="url(#tgold)"/>
-    <circle cx="60" cy="136" r="3.2" fill="#C0392B"/>
-    <g class="star">
-      <polygon points="60,18 65,34 82,34 68,44 73,60 60,50 47,60 52,44 38,34 55,34" fill="url(#tgold)"/>
-    </g>
-  </svg>
-</div>
 
-<!-- طبقة الزينة -->
 <div class="xmas" id="xmas" aria-hidden="true">
   <svg class="garland" id="garland" width="100%" height="120" viewBox="0 0 1200 120" preserveAspectRatio="none">
     <defs>
@@ -505,69 +482,9 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     </defs>
   </svg>
   <div id="bulbs"></div>
-  <div id="baubles"></div>
   <div id="snow"></div>
 
-  <!-- بابا نويل صغير على الجنب -->
-  <svg class="santa-mini" viewBox="0 0 60 100" role="img" aria-hidden="true">
-    <g class="belly">
-      <rect x="22" y="74" width="7" height="13" rx="3" fill="#0B2559"/>
-      <rect x="31" y="74" width="7" height="13" rx="3" fill="#0B2559"/>
-      <rect x="18" y="84" width="13" height="7" rx="3.5" fill="#101820"/>
-      <rect x="29" y="84" width="13" height="7" rx="3.5" fill="#101820"/>
-      <path d="M20 42 Q30 37 40 42 L44 72 Q30 79 16 72 Z" fill="#C0392B"/>
-      <path d="M16 42 Q30 36 44 42 L44 46 Q30 41 16 46 Z" fill="#fff"/>
-      <rect x="27" y="42" width="6" height="31" fill="#fff" opacity=".92"/>
-      <rect x="16" y="60" width="28" height="7" fill="#0B2559"/>
-      <rect x="26" y="60" width="8" height="7" fill="url(#tgold2)"/>
-      <circle cx="30" cy="30" r="9.5" fill="#F3C9A6"/>
-      <path d="M20.5 31 Q30 47 39.5 31 Q37 45 30 47 Q23 45 20.5 31" fill="#fff"/>
-      <path d="M22 22 L38 22 L34 6 Q30 1 26 6 Z" fill="#C0392B"/>
-      <rect x="20" y="20" width="20" height="6" rx="3" fill="#fff"/>
-      <circle cx="30" cy="4" r="5" fill="#fff"/>
-      <circle cx="27" cy="29" r="1.3" fill="#0B2559"/>
-      <circle cx="33" cy="29" r="1.3" fill="#0B2559"/>
-    </g>
-    <g class="arm">
-      <rect x="36" y="44" width="7" height="18" rx="3.5" fill="#C0392B"/>
-      <circle cx="39.5" cy="64" r="4.6" fill="#fff"/>
-    </g>
-    <defs>
-      <linearGradient id="tgold2" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#F3D77F"/><stop offset="1" stop-color="#D9A52C"/>
-      </linearGradient>
-    </defs>
-  </svg>
-  <span class="santa-bubble">هو هو هو</span>
 
-  <!-- بابا نويل راكب الزلاجة -->
-  <div class="sleigh" aria-hidden="true">
-    <svg viewBox="0 0 130 74">
-      <g stroke="url(#tgold3)" stroke-width="2.4" stroke-linecap="round" opacity=".75">
-        <path d="M4 30 h16"/><path d="M0 40 h12"/><path d="M6 50 h14"/>
-      </g>
-      <path d="M30 40 Q46 32 70 32 L104 32 Q116 33 118 44 L116 52 Q72 60 34 52 Z" fill="#C0392B"/>
-      <path d="M30 40 Q46 32 70 32 L104 32 Q116 33 118 44" fill="none" stroke="#F3D77F" stroke-width="2"/>
-      <path d="M22 58 Q74 66 120 56" fill="none" stroke="#D9A52C" stroke-width="3" stroke-linecap="round"/>
-      <path d="M120 56 q8 -2 8 -9" fill="none" stroke="#D9A52C" stroke-width="3" stroke-linecap="round"/>
-      <ellipse cx="100" cy="36" rx="12" ry="10" fill="#8A6208"/>
-      <ellipse cx="100" cy="33" rx="9" ry="7" fill="#A87B14"/>
-      <g>
-        <path d="M66 34 Q74 30 82 34 L84 50 Q74 54 64 50 Z" fill="#C0392B"/>
-        <circle cx="74" cy="26" r="7" fill="#F3C9A6"/>
-        <path d="M68 27 Q74 38 80 27 Q78 36 74 38 Q70 36 68 27" fill="#fff"/>
-        <path d="M69 20 L79 20 L76 12 Q74 9 72 12 Z" fill="#C0392B"/>
-        <rect x="68" y="19" width="12" height="4" rx="2" fill="#fff"/>
-        <circle cx="72" cy="25.5" r="1" fill="#0B2559"/>
-        <circle cx="76" cy="25.5" r="1" fill="#0B2559"/>
-      </g>
-      <defs>
-        <linearGradient id="tgold3" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#F3D77F"/><stop offset="1" stop-color="#D9A52C"/>
-        </linearGradient>
-      </defs>
-    </svg>
-  </div>
   <div class="edge top"></div>
   <div class="edge bottom"></div>
 </div>
@@ -657,51 +574,6 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 
   <footer class="site-footer">
     <div class="wrap">
-  <div class="foot-deco" aria-hidden="true">
-    <svg class="ftree" viewBox="0 0 120 190">
-      <rect x="55" y="150" width="10" height="26" rx="3" fill="#8A6208"/>
-      <polygon points="60,52 96,108 24,108" fill="#0E2F70"/>
-      <polygon points="60,80 104,140 16,140" fill="#0E2F70"/>
-      <polygon points="60,110 112,168 8,168" fill="#0E2F70"/>
-      <path d="M60 52 L96 108 L24 108 Z M60 80 L104 140 L16 140 Z M60 110 L112 168 L8 168 Z" fill="none" stroke="rgba(243,215,127,.55)" stroke-width="1.5"/>
-      <circle cx="45" cy="100" r="3.4" fill="#D9A52C"/>
-      <circle cx="76" cy="128" r="3.8" fill="#D9A52C"/>
-      <circle cx="40" cy="152" r="3.4" fill="#C0392B"/>
-      <circle cx="86" cy="158" r="3.4" fill="#D9A52C"/>
-      <circle cx="60" cy="136" r="3.2" fill="#C0392B"/>
-      <polygon points="60,18 65,34 82,34 68,44 73,60 60,50 47,60 52,44 38,34 55,34" fill="#F3D77F"/>
-    </svg>
-    <svg class="fsanta" viewBox="0 0 60 100">
-      <g class="belly">
-        <rect x="22" y="74" width="7" height="13" rx="3" fill="#0B2559"/>
-        <rect x="31" y="74" width="7" height="13" rx="3" fill="#0B2559"/>
-        <rect x="18" y="84" width="13" height="7" rx="3.5" fill="#101820"/>
-        <rect x="29" y="84" width="13" height="7" rx="3.5" fill="#101820"/>
-        <path d="M20 42 Q30 37 40 42 L44 72 Q30 79 16 72 Z" fill="#C0392B"/>
-        <path d="M16 42 Q30 36 44 42 L44 46 Q30 41 16 46 Z" fill="#fff"/>
-        <rect x="27" y="42" width="6" height="31" fill="#fff" opacity=".92"/>
-        <rect x="16" y="60" width="28" height="7" fill="#0B2559"/>
-        <rect x="26" y="60" width="8" height="7" fill="url(#tgold4)"/>
-        <circle cx="30" cy="30" r="9.5" fill="#F3C9A6"/>
-        <path d="M20.5 31 Q30 47 39.5 31 Q37 45 30 47 Q23 45 20.5 31" fill="#fff"/>
-        <path d="M22 22 L38 22 L34 6 Q30 1 26 6 Z" fill="#C0392B"/>
-        <rect x="20" y="20" width="20" height="6" rx="3" fill="#fff"/>
-        <circle cx="30" cy="4" r="5" fill="#fff"/>
-        <circle cx="27" cy="29" r="1.3" fill="#0B2559"/>
-        <circle cx="33" cy="29" r="1.3" fill="#0B2559"/>
-      </g>
-      <g class="arm">
-        <rect x="36" y="44" width="7" height="18" rx="3.5" fill="#C0392B"/>
-        <circle cx="39.5" cy="64" r="4.6" fill="#fff"/>
-      </g>
-      <defs>
-        <linearGradient id="tgold4" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#F3D77F"/><stop offset="1" stop-color="#D9A52C"/>
-        </linearGradient>
-      </defs>
-    </svg>
-    <span class="b">هو هو هو</span>
-  </div>
       <div class="credit">إعداد وتطوير محمد حامد</div>
       <div class="meta">
         صفحة معاينة لتصميم زينة الكريسماس، مش الموقع الرسمي.<br>
@@ -735,7 +607,6 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
   /* ---------- حبل الأنوار ---------- */
   var garland = document.getElementById('garland');
   var bulbsBox = document.getElementById('bulbs');
-  var baublesBox = document.getElementById('baubles');
   var snowBox = document.getElementById('snow');
 
   function buildLights(){
@@ -777,26 +648,6 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     bulbsBox.appendChild(frag);
   }
 
-  /* ---------- الكرات المتدلية ---------- */
-  function buildBaubles(){
-    var W = document.documentElement.clientWidth || window.innerWidth;
-    var small = W < 720;
-    var list = small
-      ? [{p:22,t:22,s:16},{p:58,t:30,s:18},{p:84,t:20,s:14}]
-      : [{p:12,t:44,s:20},{p:31,t:64,s:24},{p:49,t:38,s:18},{p:66,t:58,s:22},{p:85,t:40,s:19},{p:95,t:66,s:23}];
-    baublesBox.innerHTML = '';
-    list.forEach(function(o, idx){
-      var el = document.createElement('div');
-      el.className = 'bauble' + (idx % 3 === 1 ? ' red' : '');
-      el.style.left = o.p + '%';
-      el.style.setProperty('--thread', o.t + 'px');
-      el.style.setProperty('--sz', o.s + 'px');
-      el.style.animationDelay = (idx * 0.55).toFixed(2) + 's';
-      el.innerHTML = '<i></i><b></b>';
-      baublesBox.appendChild(el);
-    });
-  }
-
   /* ---------- الثلج ---------- */
   function buildSnow(){
     if (reduceQuery.matches) { snowBox.innerHTML = ''; return; }
@@ -820,7 +671,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     snowBox.appendChild(frag);
   }
 
-  function rebuild(){ syncBar(); buildLights(); buildBaubles(); buildSnow(); }
+  function rebuild(){ syncBar(); buildLights(); buildSnow(); }
   rebuild();
   var rt;
   window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(rebuild, 180); });
@@ -1029,20 +880,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!X) return;
 
-  var TREE = '<svg viewBox="0 0 120 200" aria-hidden="true">'
-   + '<rect x="54" y="152" width="12" height="30" rx="4" fill="#8A6208"/>'
-   + '<polygon points="60,44 100,106 20,106" fill="#12397F"/>'
-   + '<polygon points="60,74 108,142 12,142" fill="#0E2F70"/>'
-   + '<polygon points="60,106 116,172 4,172" fill="#0B2559"/>'
-   + '<path d="M60 44 L100 106 L20 106 Z M60 74 L108 142 L12 142 Z M60 106 L116 172 L4 172 Z" fill="none" stroke="rgba(243,215,127,.75)" stroke-width="1.6"/>'
-   + '<circle cx="42" cy="96" r="4.4" fill="#F3D77F"/><circle cx="80" cy="124" r="4.8" fill="#C0392B"/>'
-   + '<circle cx="34" cy="132" r="4.2" fill="#F3D77F"/><circle cx="88" cy="152" r="4.4" fill="#1E7A46"/>'
-   + '<circle cx="56" cy="150" r="4" fill="#F3D77F"/><circle cx="66" cy="164" r="4.6" fill="#C0392B"/>'
-   + '<circle cx="30" cy="164" r="4" fill="#F3D77F"/><circle cx="94" cy="136" r="3.8" fill="#C0392B"/>'
-   + '<g class="star-glow"><polygon points="60,10 66,30 88,30 70,44 77,66 60,52 43,66 50,44 32,30 54,30" fill="#F3D77F"/>'
-   + '<circle cx="60" cy="38" r="16" fill="rgba(243,215,127,.28)"/></g></svg>';
-
-  var SANTA = '<svg viewBox="0 0 60 100" aria-hidden="true"><g class="belly">'
+'<svg viewBox="0 0 60 100" aria-hidden="true"><g class="belly">'
    + '<rect x="22" y="74" width="7" height="13" rx="3" fill="#0B2559"/><rect x="31" y="74" width="7" height="13" rx="3" fill="#0B2559"/>'
    + '<rect x="18" y="84" width="13" height="7" rx="3.5" fill="#101820"/><rect x="29" y="84" width="13" height="7" rx="3.5" fill="#101820"/>'
    + '<path d="M20 42 Q30 37 40 42 L44 72 Q30 79 16 72 Z" fill="#C0392B"/>'
@@ -1121,45 +959,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
       X.appendChild(b);
     }
 
-    /* ---------- زلاجة تانية (بتعدي أكتر) ---------- */
-    var s1 = document.querySelector('.sleigh');
-    if (s1){ var s2 = s1.cloneNode(true); s2.className = 'sleigh sleigh2'; s2.setAttribute('aria-hidden','true'); X.appendChild(s2); }
-  }
 
-  /* ---------- كرات أكبر وأكتر ---------- */
-  var box = document.getElementById('baubles');
-  if (box){
-    var list = W < 720
-      ? [{p:38,t:14,s:19},{p:72,t:12,s:18}]
-      : [{p:6,t:14,s:20},{p:21,t:20,s:22},{p:40,t:12,s:18},{p:58,t:22,s:22},{p:75,t:14,s:19},{p:92,t:20,s:21}];
-    list.forEach(function(o, idx){
-      var el = document.createElement('div');
-      el.className = 'bauble' + (idx % 2 ? ' red' : '');
-      el.style.left = o.p + '%';
-      el.style.setProperty('--thread', o.t + 'px');
-      el.style.setProperty('--sz', o.s + 'px');
-      el.style.animationDelay = (idx * 0.7).toFixed(2) + 's';
-      el.innerHTML = '<i></i><b></b>';
-      box.appendChild(el);
-    });
-  }
-
-  /* ---------- شجرة كبيرة في الهيرو (ديسكتوب) + هدايا ---------- */
-  var hero = document.querySelector('.hero');
-  if (hero && W >= 900){
-    var ht = document.createElement('div');
-    ht.className = 'hero-tree';
-    ht.innerHTML = TREE;
-    hero.appendChild(ht);
-    var hg = document.createElement('div');
-    hg.className = 'hero-gifts';
-    hg.innerHTML = '<i class="gift g1"></i><i class="gift g2"></i><i class="gift g3"></i>';
-    hero.appendChild(hg);
-    var hs = document.createElement('div');
-    hs.className = 'hero-santa';
-    hs.setAttribute('aria-hidden', 'true');
-    hs.innerHTML = SANTA + '<span class="hs-b">هو هو هو</span>';
-    hero.appendChild(hs);
   }
 
   /* ---------- الأنوار تتحرك مع الصفحة ---------- */
@@ -1218,12 +1018,7 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
       st.className = 'xmas-stage';
       st.setAttribute('aria-hidden', 'true');
       st.innerHTML = '<img class="art art-sky" alt="" aria-hidden="true" data-art="sky">'
-        + '<div class="glow"></div>'
-        + '<div class="stage-tree">' + TREE + '</div>'
-        + '<div class="stage-santa">' + SANTA + '</div>'
-        + '<div class="stage-gifts"><i class="gift g1"></i><i class="gift g2"></i><i class="gift g3"></i></div>';
-      var sl = document.querySelector('.sleigh');
-      if (sl){ var sc = sl.cloneNode(true); sc.className = 'stage-sleigh'; st.appendChild(sc); }
+        + '<div class="glow"></div>';
       main.parentNode.insertBefore(st, main);
       wireArt(st, {sky: window.__ART_MOB});
       var cnt = document.getElementById('count');
@@ -1238,4 +1033,144 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
 })();
 </script>
 </body>
-</html>
+  /* ---------- ثلج أكتر ---------- */
+  var snow = document.getElementById('snow');
+  if (snow && !calm){
+    var extra = W < 720 ? 8 : 14;
+    for (var i = 0; i < extra; i++){
+      var f = document.createElement('span');
+      var sz = (Math.random() * 2.8 + 2.2).toFixed(1);
+      f.className = 'flake';
+      f.style.width = sz + 'px'; f.style.height = sz + 'px';
+      f.style.left = (Math.random() * 100).toFixed(2) + '%';
+      f.style.opacity = (0.3 + Math.random() * 0.35).toFixed(2);
+      f.style.setProperty('--dx', (Math.random() * 70 - 35).toFixed(0) + 'px');
+      f.style.animationDuration = (15 + Math.random() * 9).toFixed(1) + 's';
+      f.style.animationDelay = '-' + (Math.random() * 14).toFixed(1) + 's';
+      snow.appendChild(f);
+    }
+  }
+
+  /* ---------- بريق على الأطراف ---------- */
+  if (!calm){
+    var sp = document.createElement('div');
+    sp.className = 'sparks';
+    for (var k = 0; k < 18; k++){
+      var el = document.createElement('i');
+      el.className = 'spark';
+      el.style.left = (Math.random() < 0.5 ? (Math.random() * 9).toFixed(2) : (91 + Math.random() * 9).toFixed(2)) + '%';
+      el.style.top = (Math.random() * 50 + 26).toFixed(2) + '%';
+      el.style.animationDelay = (Math.random() * 3.2).toFixed(2) + 's';
+      el.style.transform = 'scale(' + (0.6 + Math.random() * 1).toFixed(2) + ')';
+      sp.appendChild(el);
+    }
+    X.appendChild(sp);
+
+    /* ---------- حبل أنوار تاني بألوان ---------- */
+    var n = Math.max(6, Math.min(30, Math.round(W / 92)));
+    var amp = 10;
+    var baseY = W < 720 ? 58 : 58;
+    var pts = [], i2;
+    for (i2 = 0; i2 <= n; i2++){
+      var x = (i2 / n) * W;
+      pts.push([x, baseY + amp * Math.sin(Math.PI * (i2 / n))]);
+    }
+    var d = pts.map(function(p, idx){ return (idx ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'garland2');
+    svg.setAttribute('width', '100%'); svg.setAttribute('height', '120');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' 120');
+    svg.style.cssText = 'position:absolute;top:0;left:0;display:block';
+    var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d); path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', '#B8861B'); path.setAttribute('stroke-width', '2');
+    svg.appendChild(path);
+    X.appendChild(svg);
+    var cols = ['', 'c-red', 'c-green'];
+    for (i2 = 0; i2 < n; i2++){
+      var b = document.createElement('i');
+      b.className = 'bulb ' + (cols[i2 % 3] || '');
+      var bx = (pts[i2][0] + pts[i2 + 1][0]) / 2;
+      var by = (pts[i2][1] + pts[i2 + 1][1]) / 2 + 6;
+      b.style.left = (bx - 6).toFixed(1) + 'px';
+      b.style.top = by.toFixed(1) + 'px';
+      b.style.animationDelay = (i2 * 0.23).toFixed(2) + 's';
+      X.appendChild(b);
+    }
+
+  }
+
+
+
+  /* ---------- الأنوار تتحرك مع الصفحة ---------- */
+  (function(){
+    var X2 = document.getElementById('xmas');
+    if (!X2) return;
+    var raf = 0;
+    function apply(){
+      raf = 0;
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      X2.style.setProperty('--sy', y + 'px');
+    }
+    window.addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(apply); }, {passive:true});
+    apply();
+  })();
+
+  /* ---------- توصيل الصور: لو اتحملت تخفي الأشكال، ولو فشلت تسيبها ---------- */
+  function wireArt(container, map){
+    if (!container) return;
+    var list = [];
+    Array.prototype.forEach.call(container.querySelectorAll('img[data-art]'), function(img){
+      var uri = map && map[img.getAttribute('data-art')];
+      if (uri){ img.src = uri; list.push(img); }
+    });
+    if (!list.length){ container.classList.add('art-fail'); return; }
+    var total = list.length, okCount = 0, failed = false;
+    list.forEach(function(img){
+      var done = false;
+      function ok(){
+        if (done) return; done = true; okCount++;
+        if (okCount === total && !failed){
+          container.classList.add('art-ok');
+          container.classList.remove('art-fail');
+        }
+      }
+      function bad(){
+        if (done) return; done = true; failed = true;
+        container.classList.remove('art-ok');
+        container.classList.add('art-fail');
+      }
+      if (img.complete && img.naturalWidth > 0) { ok(); }
+      else {
+        img.addEventListener('load', ok);
+        img.addEventListener('error', bad);
+        setTimeout(function(){ if (!done) bad(); }, 8000);
+      }
+    });
+  }
+  wireArt(document.getElementById('heroScene'), {sky: window.__ART_SKY, center: window.__ART_CENTER});
+
+  /* ---------- ستاند الزينة تحت الهيدر (موبايل) ---------- */
+  if (W < 900){
+    var main = document.querySelector('main');
+    if (main){
+      var st = document.createElement('section');
+      st.className = 'xmas-stage';
+      st.setAttribute('aria-hidden', 'true');
+      st.innerHTML = '<img class="art art-sky" alt="" aria-hidden="true" data-art="sky">'
+        + '<div class="glow"></div>'
+      main.parentNode.insertBefore(st, main);
+      wireArt(st, {sky: window.__ART_MOB});
+      var cnt = document.getElementById('count');
+      if (cnt){
+        var cw = document.createElement('div');
+        cw.className = 'count-wrap';
+        cw.appendChild(cnt);
+        st.parentNode.insertBefore(cw, st);
+      }
+    }
+  }
+})();
+</script>
+</body>
+  </html>
