@@ -96,7 +96,7 @@ body{
 }
 
 /* ثلج */
-.flake{position:absolute; top:-12px; border-radius:50%; background:#fff; opacity:.75; animation:snowfall linear infinite; will-change:transform}
+.flake{position:absolute; top:-14px; border-radius:50%; background:#fff; opacity:.6; animation:snowfall linear infinite; will-change:transform}
 @keyframes snowfall{
   0%{transform:translate3d(0,-10px,0); opacity:0}
   8%{opacity:.8}
@@ -335,12 +335,12 @@ body{
 @media (prefers-reduced-motion: reduce){
   .bulb,.bauble,.flake,.edge,.tree .star,.santa-mini,.santa-mini .belly,.santa-mini .arm,.sleigh,.sleigh svg,.santa-bubble,.foot-deco .fsanta,.foot-deco .b,.hero-santa,.hero-santa .belly,.hero-santa .arm,.hero-santa .hs-b{animation:none !important}
   .sleigh,.santa-bubble{display:none}
-  .flake{display:none}
+  .flake{animation-duration:70s !important; animation-timing-function:linear !important; opacity:.4 !important}
   .bulb{opacity:.8}
 }
 html.calm .bulb,html.calm .bauble,html.calm .flake,html.calm .edge,html.calm .tree .star,html.calm .santa-mini,html.calm .santa-mini .belly,html.calm .santa-mini .arm,html.calm .sleigh,html.calm .sleigh svg,html.calm .santa-bubble,html.calm .foot-deco .fsanta,html.calm .foot-deco .b{animation:none !important}
 html.calm .sleigh,html.calm .santa-bubble{display:none}
-html.calm .flake{display:none}
+html.calm .flake{animation-duration:70s !important; animation-timing-function:linear !important; opacity:.4 !important}
 html.calm .bulb{opacity:.8}
 </style>
 
@@ -425,6 +425,24 @@ html.calm .hero-santa,html.calm .hero-santa .belly,html.calm .hero-santa .arm,ht
 .xmas-stage .glow{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:260px;height:90px;background:radial-gradient(closest-side,rgba(243,215,127,.35),transparent);pointer-events:none}
 .star-glow{animation:starglow 3.4s ease-in-out infinite;transform-origin:center}
 html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
+
+/* ================= طبقة الصور (الأرت وورك) ================= */
+/* الصور بتتحمّل فوق الأشكال الـCSS. لو فشلت، الأشكال تفضل شغالة زي ما هي */
+.art{display:block;pointer-events:none}
+.art-sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;opacity:0;transition:opacity .45s ease}
+.art-ok .art-sky{opacity:1}
+.art-center{position:absolute;bottom:0;inset-inline-end:auto;inset-inline-start:0;height:94%;width:auto;max-width:62%;object-fit:contain;object-position:bottom left;z-index:1;opacity:0;transition:opacity .45s ease}
+.art-ok .art-center{opacity:1}
+.art-ok .hero-tree,.art-ok .hero-gifts,.art-ok .hero-santa,
+.art-ok .stage-tree,.art-ok .stage-santa,.art-ok .stage-gifts{opacity:0;transition:opacity .45s ease}
+.art-fail .art{display:none}
+.hero .l1,.hero h2,.hero>p,.hero .search,.hero .count{position:relative;z-index:2}
+.xmas-stage .count-wrap{position:relative;z-index:2}
+
+/* زرار الموسيقى: دايرة صغيرة في الركن */
+.music{width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;justify-content:center;gap:0}
+.music #musicTxt{display:none}
+.music .ic{font-size:19px}
 </style>
 </head>
 <body>
@@ -577,7 +595,9 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
   </header>
 
   <main class="wrap">
-    <section class="hero">
+    <section class="hero" id="heroScene">
+      <img class="art art-sky" src="assets/scene-desktop.png" alt="" aria-hidden="true" data-art="sky">
+      <img class="art art-center" src="assets/tree-santa-gifts.png" alt="" aria-hidden="true" data-art="center">
       <p class="l1">أهلاً بيك في مكتبتك</p>
       <h2>مكتبتك أقرب إليك</h2>
       <p>ابحث في الفهرس، احجز كتابك، واستلمه من المكتبة يوم حضورك.</p>
@@ -770,19 +790,19 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
   function buildSnow(){
     if (reduceQuery.matches) { snowBox.innerHTML = ''; return; }
     var W = document.documentElement.clientWidth || window.innerWidth;
-    var n = W < 720 ? 14 : 26;
+    var n = W < 720 ? 14 : 22;
     snowBox.innerHTML = '';
     var frag = document.createDocumentFragment();
     for (var i = 0; i < n; i++){
       var f = document.createElement('span');
-      var sz = (Math.random() * 3 + 2.4).toFixed(1);
+      var sz = (Math.random() * 2.6 + 2.2).toFixed(1);
       f.className = 'flake';
       f.style.width = sz + 'px';
       f.style.height = sz + 'px';
       f.style.left = (Math.random() * 100).toFixed(2) + '%';
-      f.style.opacity = (0.35 + Math.random() * 0.45).toFixed(2);
+      f.style.opacity = (0.3 + Math.random() * 0.35).toFixed(2);
       f.style.setProperty('--dx', ((Math.random() * 60 - 30).toFixed(0)) + 'px');
-      f.style.animationDuration = (11 + Math.random() * 7).toFixed(1) + 's';
+      f.style.animationDuration = (15 + Math.random() * 9).toFixed(1) + 's';
       f.style.animationDelay = '-' + (Math.random() * 14).toFixed(1) + 's';
       frag.appendChild(f);
     }
@@ -1025,25 +1045,19 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
   /* ---------- ثلج أكتر ---------- */
   var snow = document.getElementById('snow');
   if (snow && !calm){
-    var extra = W < 720 ? 12 : 26;
+    var extra = W < 720 ? 8 : 14;
     for (var i = 0; i < extra; i++){
       var f = document.createElement('span');
-      var sz = (Math.random() * 3.6 + 2.4).toFixed(1);
+      var sz = (Math.random() * 2.8 + 2.2).toFixed(1);
       f.className = 'flake';
       f.style.width = sz + 'px'; f.style.height = sz + 'px';
       f.style.left = (Math.random() * 100).toFixed(2) + '%';
-      f.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+      f.style.opacity = (0.3 + Math.random() * 0.35).toFixed(2);
       f.style.setProperty('--dx', (Math.random() * 70 - 35).toFixed(0) + 'px');
-      f.style.animationDuration = (9 + Math.random() * 7).toFixed(1) + 's';
+      f.style.animationDuration = (15 + Math.random() * 9).toFixed(1) + 's';
       f.style.animationDelay = '-' + (Math.random() * 14).toFixed(1) + 's';
       snow.appendChild(f);
     }
-  }
-
-  /* ---------- الثلج في الأطراف بس ---------- */
-  var allFlakes = document.querySelectorAll('.flake');
-  for (var q = 0; q < allFlakes.length; q++){
-    allFlakes[q].style.left = (Math.random() < 0.5 ? (Math.random() * 8).toFixed(2) : (92 + Math.random() * 8).toFixed(2)) + '%';
   }
 
   /* ---------- بريق على الأطراف ---------- */
@@ -1134,6 +1148,34 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
     hero.appendChild(hs);
   }
 
+  /* ---------- توصيل الصور: لو اتحملت تخفي الأشكال، ولو فشلت تسيبها ---------- */
+  function wireArt(container){
+    if (!container) return;
+    var arts = container.querySelectorAll('img[data-art]');
+    if (!arts.length) return;
+    var pending = 0, okCount = 0;
+    Array.prototype.forEach.call(arts, function(img){
+      var done = false;
+      function ok(){
+        if (done) return; done = true; okCount++;
+        if (okCount > 0) container.classList.add('art-ok');
+        container.classList.remove('art-fail');
+      }
+      function bad(){
+        if (done) return; done = true; pending--;
+        if (okCount === 0 && pending <= 0) container.classList.add('art-fail');
+      }
+      pending++;
+      if (img.complete && img.naturalWidth > 0) { ok(); }
+      else {
+        img.addEventListener('load', ok);
+        img.addEventListener('error', bad);
+        setTimeout(function(){ if (!done && img.naturalWidth === 0) bad(); }, 8000);
+      }
+    });
+  }
+  wireArt(document.getElementById('heroScene'));
+
   /* ---------- ستاند الزينة تحت الهيدر (موبايل) ---------- */
   if (W < 900){
     var main = document.querySelector('main');
@@ -1141,13 +1183,16 @@ html.calm .star-glow,html.calm .xmas-stage .stage-santa{animation:none}
       var st = document.createElement('section');
       st.className = 'xmas-stage';
       st.setAttribute('aria-hidden', 'true');
-      st.innerHTML = '<div class="glow"></div>'
+      st.innerHTML = '<img class="art art-sky" src="assets/scene-mobile.png" alt="" aria-hidden="true" data-art="sky">'
+        + '<img class="art art-center" src="assets/tree-santa-gifts.png" alt="" aria-hidden="true" data-art="center">'
+        + '<div class="glow"></div>'
         + '<div class="stage-tree">' + TREE + '</div>'
         + '<div class="stage-santa">' + SANTA + '</div>'
         + '<div class="stage-gifts"><i class="gift g1"></i><i class="gift g2"></i><i class="gift g3"></i></div>';
       var sl = document.querySelector('.sleigh');
       if (sl){ var sc = sl.cloneNode(true); sc.className = 'stage-sleigh'; st.appendChild(sc); }
       main.parentNode.insertBefore(st, main);
+      wireArt(st);
       var cnt = document.getElementById('count');
       if (cnt){
         var cw = document.createElement('div');
