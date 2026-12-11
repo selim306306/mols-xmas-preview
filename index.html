@@ -536,7 +536,7 @@ html.calm .bulb{opacity:.8}
       <div class="credit">إعداد وتطوير محمد حامد</div>
       <div class="meta">
         صفحة معاينة لتصميم زينة الكريسماس، مش الموقع الرسمي.<br>
-        الموسيقى: <b>Jingle Bells (Calm)</b> — Kevin MacLeod (incompetech.com) ·
+        الموسيقى: <b>Jingle Bells (Calm)</b> — Kevin MacLeod (incompetech.com) · لو الملف مش متاح بيشتغل لحن Jingle Bells تلقائيًا ·
         <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Creative Commons BY 3.0</a> ·
         <a href="https://commons.wikimedia.org/wiki/File:Jingle_Bells_(Calm)_(ISRC_USUAN1100188).mp3" target="_blank" rel="noopener">المصدر</a>
       </div>
@@ -547,7 +547,9 @@ html.calm .bulb{opacity:.8}
 <button class="music" id="musicBtn" type="button" aria-pressed="false">
   <span class="ic">♪</span><span id="musicTxt">الموسيقى مطفية</span>
 </button>
-<audio id="bgm" src="jingle-bells-calm-km.mp3" loop preload="none"></audio>
+<audio id="bgm" loop preload="none">
+  <source src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Jingle_Bells_%28Calm%29_%28ISRC_USUAN1100188%29.mp3" type="audio/mpeg">
+</audio>
 
 <script>
 (function(){
@@ -682,26 +684,115 @@ html.calm .bulb{opacity:.8}
   var btnTxt = document.getElementById('musicTxt');
   var gate = document.getElementById('gate');
   var mode = (new URLSearchParams(location.search).get('mode') === 'touch') ? 'touch' : 'enter';
-  var started = false;
+  var started = false, usingSynth = false;
 
   function paint(on){
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     btnTxt.textContent = on ? 'الموسيقى شغالة' : 'الموسيقى مطفية';
   }
-  function play(){
-    audio.volume = 0.35;
-    var p = audio.play();
-    if (p && p.then) {
-      p.then(function(){ paint(true); }).catch(function(){ paint(false); });
-    } else {
-      paint(!audio.paused);
+
+  /* ---- بديل جاهز: لحن Jingle Bells (ملك عام) بـ Web Audio لو الملف مش متاح ---- */
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var actx = null, master = null, synthTimer = null, nextNote = 0, noteIdx = 0, beatPos = 0, beatSec = 0.66;
+  var F = {C3:130.81, F3:174.61, G3:196.00, C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88};
+  var BASS = ['C3','G3','F3','C3','G3','C3'];
+  var MEL = [
+    ['E4',1],['E4',1],['E4',1], ['E4',1],['E4',1],['E4',1],
+    ['E4',1],['G4',1],['C4',1],['D4',1],['E4',2],
+    ['F4',1],['F4',1],['F4',1],['F4',1], ['F4',1],['E4',1],['E4',1],['E4',1],
+    ['E4',1],['D4',1],['D4',1],['E4',1], ['D4',2],['G4',2],
+    ['E4',1],['E4',1],['E4',1], ['E4',1],['E4',1],['E4',1],
+    ['E4',1],['G4',1],['C4',1],['D4',1],['E4',2],
+    ['F4',1],['F4',1],['F4',1],['F4',1], ['F4',1],['E4',1],['E4',1],['E4',1],
+    ['G4',1],['G4',1],['F4',1],['D4',1], ['C4',4]
+  ];
+
+  function synthInit(){
+    if (actx) return true;
+    if (!AC) return false;
+    actx = new AC();
+    master = actx.createGain(); master.gain.value = 0.5;
+    var conv = actx.createConvolver();
+    var len = Math.floor(actx.sampleRate * 1.8);
+    var buf = actx.createBuffer(2, len, actx.sampleRate);
+    for (var ch = 0; ch < 2; ch++){
+      var d = buf.getChannelData(ch);
+      for (var i = 0; i < len; i++){ d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    }
+    conv.buffer = buf;
+    var wet = actx.createGain(); wet.gain.value = 0.22;
+    master.connect(actx.destination);
+    master.connect(conv); conv.connect(wet); wet.connect(actx.destination);
+    return true;
+  }
+
+  function bell(t, freq, dur, vol){
+    var o1 = actx.createOscillator(), o2 = actx.createOscillator();
+    var g = actx.createGain(), g2 = actx.createGain();
+    o1.type = 'sine'; o1.frequency.value = freq;
+    o2.type = 'sine'; o2.frequency.value = freq * 2.005;
+    g2.gain.value = 0.22;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+    o1.start(t); o2.start(t); o1.stop(t + dur + 0.06); o2.stop(t + dur + 0.06);
+  }
+
+  function synthSchedule(){
+    while (nextNote < actx.currentTime + 0.5){
+      var n = MEL[noteIdx % MEL.length];
+      var dur = n[1] * beatSec;
+      bell(nextNote, F[n[0]], Math.max(0.5, dur * 1.6), 0.32);
+      if (beatPos % 4 === 0) bell(nextNote, F[BASS[Math.floor(beatPos / 4) % BASS.length]], 1.9, 0.11);
+      nextNote += dur; beatPos += n[1]; noteIdx++;
     }
   }
-  function pause(){ audio.pause(); paint(false); }
+
+  function synthStart(){
+    if (!synthInit()) return false;
+    if (actx.state === 'suspended') actx.resume();
+    master.gain.setTargetAtTime(0.5, actx.currentTime, 0.05);
+    nextNote = Math.max(nextNote, actx.currentTime + 0.12);
+    if (!synthTimer) synthTimer = setInterval(synthSchedule, 120);
+    synthSchedule();
+    usingSynth = true;
+    return true;
+  }
+
+  function synthStop(){
+    if (synthTimer){ clearInterval(synthTimer); synthTimer = null; }
+    if (actx && master) master.gain.setTargetAtTime(0, actx.currentTime, 0.08);
+    usingSynth = false;
+  }
+
+  function playing(){ return usingSynth ? !!synthTimer : !audio.paused; }
+
+  function play(){
+    if (!audio.canPlayType('audio/mpeg')) { if (synthStart()) paint(true); return; }
+    audio.volume = 0.35;
+    var p = audio.play();
+    if (p && p.then){
+      p.then(function(){ paint(true); })
+       .catch(function(){ if (synthStart()) { paint(true); } else { paint(false); } });
+    } else {
+      if (synthStart()) { paint(true); } else { paint(false); }
+    }
+  }
+
+  function pause(){
+    try { audio.pause(); } catch (e) {}
+    synthStop();
+    paint(false);
+  }
+
+  audio.addEventListener('error', function(){
+    if (audio.paused && !usingSynth) { if (synthStart()) paint(true); }
+  });
 
   btn.addEventListener('click', function(){
     started = true;
-    if (audio.paused) { play(); } else { pause(); }
+    if (playing()) { pause(); } else { play(); }
   });
 
   /* زرار تقليل الحركة */
@@ -750,7 +841,6 @@ html.calm .bulb{opacity:.8}
     ['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(ev){
       window.addEventListener(ev, firstTouch, {capture:true, passive:true});
     });
-    /* محاولة تشغيل مباشرة (المتصفح ممكن يمنعها) */
     play();
   }
 
